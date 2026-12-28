@@ -2,7 +2,7 @@ name: check
 on: push
 concurrency:
   group: macos
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   planted:
     runs-on: macos-15-intel
