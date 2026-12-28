@@ -1,6 +1,6 @@
 # agent-text-vs-screen
 
-Work in progress.
+Work in progress, no results yet.
 This page fixes the question before the first real run.
 
 ## The number
