@@ -1,0 +1,40 @@
+{
+  "app" : "Calendar",
+  "attempt" : 1,
+  "descriptions" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 0,
+    "total" : 14,
+    "tree_only" : 10,
+    "unreadable" : 0,
+    "visible" : 4
+  },
+  "displayed" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 0,
+    "total" : 8,
+    "tree_only" : 0,
+    "unreadable" : 0,
+    "visible" : 8
+  },
+  "error" : "",
+  "findings" : [
+
+  ],
+  "group" : "held-out",
+  "image" : "calendar.png",
+  "nodes" : 31,
+  "ocr_lines" : 15,
+  "screen_only" : 0,
+  "status" : "ok",
+  "unreadable" : [
+
+  ],
+  "unreadable_lines" : 0,
+  "window" : [
+    935,
+    598
+  ]
+}

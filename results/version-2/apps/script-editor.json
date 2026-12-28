@@ -1,0 +1,40 @@
+{
+  "app" : "Script Editor",
+  "attempt" : 1,
+  "descriptions" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 0,
+    "total" : 26,
+    "tree_only" : 25,
+    "unreadable" : 0,
+    "visible" : 1
+  },
+  "displayed" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 0,
+    "total" : 3,
+    "tree_only" : 0,
+    "unreadable" : 0,
+    "visible" : 3
+  },
+  "error" : "",
+  "findings" : [
+
+  ],
+  "group" : "held-out",
+  "image" : "script-editor.png",
+  "nodes" : 34,
+  "ocr_lines" : 6,
+  "screen_only" : 0,
+  "status" : "ok",
+  "unreadable" : [
+
+  ],
+  "unreadable_lines" : 0,
+  "window" : [
+    700,
+    730
+  ]
+}

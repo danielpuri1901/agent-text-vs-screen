@@ -1,0 +1,14 @@
+picture: real window capture
+differs: found 7 of 7
+screen-only: found 5 of 5
+scrolled-away: found 15 of 15
+tree-only: found 4 of 4
+normal controls: 73
+displayed tree texts: 110, recognised lines: 86
+changed while reading: 4, unreadable: 0 texts and 4 lines, attempt used: 1
+unreadable : tree "" screen "scyling and layour or eoery pioi"
+unreadable : tree "" screen "Crosuing uegetables by the quamy"
+unreadable : tree "" screen "Copying g-gabyses, only manlltes ieg"
+unreadable : tree "" screen "Priusey polley and legal agreement"
+descriptions not drawn: 2 of 2
+missed: 0, false alarms: 0

@@ -1,0 +1,40 @@
+{
+  "app" : "Dictionary",
+  "attempt" : 1,
+  "descriptions" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 0,
+    "total" : 10,
+    "tree_only" : 10,
+    "unreadable" : 0,
+    "visible" : 0
+  },
+  "displayed" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 0,
+    "total" : 8,
+    "tree_only" : 0,
+    "unreadable" : 0,
+    "visible" : 8
+  },
+  "error" : "",
+  "findings" : [
+
+  ],
+  "group" : "old",
+  "image" : "dictionary.png",
+  "nodes" : 34,
+  "ocr_lines" : 9,
+  "screen_only" : 0,
+  "status" : "ok",
+  "unreadable" : [
+
+  ],
+  "unreadable_lines" : 0,
+  "window" : [
+    690,
+    624
+  ]
+}

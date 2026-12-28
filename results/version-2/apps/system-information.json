@@ -1,0 +1,349 @@
+{
+  "app" : "System Information",
+  "attempt" : 1,
+  "descriptions" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 0,
+    "total" : 5,
+    "tree_only" : 5,
+    "unreadable" : 0,
+    "visible" : 0
+  },
+  "displayed" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 13,
+    "total" : 55,
+    "tree_only" : 0,
+    "unreadable" : 0,
+    "visible" : 42
+  },
+  "error" : "",
+  "findings" : [
+    {
+      "frame" : [
+        41,
+        598,
+        130,
+        15
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXTextField: Fonts",
+        "AXTextField: Frameworks",
+        "AXScrollArea: Contents | Lists the sections available in the system profile",
+        "AXWindow: Mac mini"
+      ],
+      "role" : "AXTextField",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        28,
+        202,
+        574
+      ],
+      "tree_text" : "Frameworks"
+    },
+    {
+      "frame" : [
+        41,
+        613,
+        130,
+        15
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXTextField",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        28,
+        202,
+        574
+      ],
+      "tree_text" : "Installations"
+    },
+    {
+      "frame" : [
+        41,
+        628,
+        130,
+        15
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXTextField",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        28,
+        202,
+        574
+      ],
+      "tree_text" : "Language & Region"
+    },
+    {
+      "frame" : [
+        41,
+        643,
+        130,
+        15
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXTextField",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        28,
+        202,
+        574
+      ],
+      "tree_text" : "Legacy Software"
+    },
+    {
+      "frame" : [
+        41,
+        658,
+        130,
+        15
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXTextField",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        28,
+        202,
+        574
+      ],
+      "tree_text" : "Logs"
+    },
+    {
+      "frame" : [
+        41,
+        673,
+        130,
+        15
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXTextField",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        28,
+        202,
+        574
+      ],
+      "tree_text" : "Managed Client"
+    },
+    {
+      "frame" : [
+        41,
+        688,
+        130,
+        15
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXTextField",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        28,
+        202,
+        574
+      ],
+      "tree_text" : "Preference Panes"
+    },
+    {
+      "frame" : [
+        41,
+        703,
+        130,
+        15
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXTextField",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        28,
+        202,
+        574
+      ],
+      "tree_text" : "Printer Software"
+    },
+    {
+      "frame" : [
+        41,
+        718,
+        130,
+        15
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXTextField",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        28,
+        202,
+        574
+      ],
+      "tree_text" : "Profiles"
+    },
+    {
+      "frame" : [
+        41,
+        733,
+        130,
+        15
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXTextField",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        28,
+        202,
+        574
+      ],
+      "tree_text" : "Raw Support"
+    },
+    {
+      "frame" : [
+        41,
+        748,
+        130,
+        15
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXTextField",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        28,
+        202,
+        574
+      ],
+      "tree_text" : "SmartCards"
+    },
+    {
+      "frame" : [
+        41,
+        763,
+        130,
+        15
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXTextField",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        28,
+        202,
+        574
+      ],
+      "tree_text" : "Startup Items"
+    },
+    {
+      "frame" : [
+        41,
+        778,
+        130,
+        15
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXTextField",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        28,
+        202,
+        574
+      ],
+      "tree_text" : "Sync Services"
+    }
+  ],
+  "group" : "held-out",
+  "image" : "system-information.png",
+  "nodes" : 131,
+  "ocr_lines" : 65,
+  "screen_only" : 0,
+  "status" : "ok",
+  "unreadable" : [
+    {
+      "frame" : [
+        358,
+        208,
+        94,
+        19
+      ],
+      "kind" : "unreadable",
+      "near" : [
+        "AXScrollArea: Item detail | Describes details about the selected item",
+        "AXTextArea: Hardware Overview:\n\n  Model Name:\tMac mini\n  Model Identifier:\tMacmini6,2\n  Processor Name:\tUnknown\n  Processor Speed:\t3",
+        "AXWindow: Mac mini"
+      ],
+      "role" : "",
+      "screen_text" : "CO2J1121G1HW",
+      "tree_text" : ""
+    },
+    {
+      "frame" : [
+        216,
+        582,
+        535,
+        14
+      ],
+      "kind" : "unreadable",
+      "near" : [
+        "AXStaticText: Hardware",
+        "AXStaticText: sat12-jr325-b49472f9-cc0f-44d9-ac34-84ce56f4eebf-C6E12EB8C3D6",
+        "AXList: path",
+        "AXWindow: Mac mini"
+      ],
+      "role" : "",
+      "screen_text" : "_ sat12-jr325-b49472f9-ccOf-44d9-ac34-84ce56f4eebf-C6E12EB8C3D6 › Hardware",
+      "tree_text" : ""
+    }
+  ],
+  "unreadable_lines" : 2,
+  "window" : [
+    905,
+    602
+  ]
+}

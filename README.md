@@ -7,7 +7,68 @@ So do not use its numbers as facts about Mac apps.
 
 Agents often trust the accessibility (AX) tree of an app.
 This Swift tool reads the tree of one Mac window, reads the text in a picture of the same window, and lists where they disagree.
-Version 2 is [registered](#version-2-registered-before-its-first-run-on-apple-apps), and it has not run on Apple apps yet.
+Version 2 is [registered](#version-2-registered-before-its-first-run-on-apple-apps), and it has run once.
+Its findings are not checked yet.
+
+## Version 2: result, not checked yet
+
+Version 2 ran once, after its [registration](#version-2-registered-before-its-first-run-on-apple-apps).
+The planted check found 31 of 31 differences with 0 false alarms (`results/version-2/check.txt`).
+With a planted bug that ignores `differs`, the same check [failed with 7 misses](https://github.com/danielpuri1901/agent-text-vs-screen/actions/runs/52295979942) on the runner.
+The findings on Apple apps are not checked yet, so we cannot say if version 2 passes its rule.
+
+Held-out apps, which version 1 never saw:
+
+| App | Tree texts | (a) In view, not visible | (b) Scrolled away | (a) + (b) | Changed while reading | Unreadable | Screen text not in tree |
+|---|---|---|---|---|---|---|---|
+| Audio MIDI Setup | 21 | 0 (0%) | 0 (0%) | 0% | 0 | 0 | 0 |
+| Automator | failed | | | | | | |
+| Calendar | 8 | 0 (0%) | 0 (0%) | 0% | 0 | 0 | 0 |
+| Chess | failed | | | | | | |
+| ColorSync Utility | 9 | 0 (0%) | 0 (0%) | 0% | 0 | 0 | 0 |
+| Console | 24 | 0 (0%) | 0 (0%) | 0% | 0 | 1 | 0 |
+| Contacts | 9 | 0 (0%) | 0 (0%) | 0% | 0 | 2 | 0 |
+| Disk Utility | 45 | 0 (0%) | 0 (0%) | 0% | 0 | 0 | 0 |
+| Reminders | 10 | 0 (0%) | 0 (0%) | 0% | 0 | 0 | 0 |
+| Script Editor | 3 | 0 (0%) | 0 (0%) | 0% | 0 | 0 | 0 |
+| Stickies | 1 | 0 (0%) | 0 (0%) | 0% | 0 | 0 | 0 |
+| System Information | 55 | 0 (0%) | 13 (23.6%) | 23.6% | 0 | 0 | 0 |
+| All | 185 | 0 (0%) | 13 (7%) | 7% | 0 | 3 | 0 |
+
+Of 185 tree texts, the tool calls 13 scrolled away (7%). It found none that is in view but not visible.
+The 10.6% of the Android study counts something else, so do not rank the two numbers.
+
+This is a weak test.
+There are only 13 findings, all of one kind and all in one app.
+So the check covers these 13, and 2 wrong ones are enough to fail.
+It says nothing about `tree-only`, `differs` or `screen-only` on held-out apps.
+
+- Automator and Chess showed a dialog, so they count as failed.
+- Calendar and Reminders showed their welcome screens.
+- The 3 unreadable texts are buttons in Console and Contacts: "Show/Hide Sources", "Make FaceTime Video Call" and "Make FaceTime Audio Call".
+
+The 8 apps of version 1, reported apart because we knew their errors:
+
+| App | Tree texts | (a) In view, not visible | (b) Scrolled away | (a) + (b) | Changed while reading | Unreadable | Screen text not in tree |
+|---|---|---|---|---|---|---|---|
+| Activity Monitor | 300 | 0 (0%) | 65 (21.7%) | 21.7% | 151 | 0 | 0 |
+| Calculator | 1 | 0 (0%) | 0 (0%) | 0% | 0 | 0 | 0 |
+| Dictionary | 8 | 0 (0%) | 0 (0%) | 0% | 0 | 0 | 0 |
+| Finder | 18 | 0 (0%) | 3 (16.7%) | 16.7% | 0 | 0 | 4 |
+| Font Book | failed | | | | | | |
+| Notes | 9 | 0 (0%) | 0 (0%) | 0% | 0 | 0 | 0 |
+| System Settings | 33 | 15 (45.5%) | 1 (3%) | 48.5% | 0 | 0 | 0 |
+| TextEdit | 2 | 0 (0%) | 0 (0%) | 0% | 0 | 0 | 0 |
+| All | 371 | 15 (4%) | 69 (18.6%) | 22.6% | 151 | 0 | 4 |
+
+- In Activity Monitor, 151 of 300 texts changed during the reading, even in the best of five tries. The tool says nothing about them.
+- All 15 `tree-only` findings are list rows in System Settings. The app gives these rows a frame of size zero, so the tool cannot see that they are scrolled away. We saw this after the run and did not change the rule.
+- Version 1 counted 64.6% on these apps. Version 2 counts 22.6%.
+
+Sources: `results/version-2/summary.json` and `results/version-2/apps/`, from [this run](https://github.com/danielpuri1901/agent-text-vs-screen/actions/runs/52297843804) on macOS 15.8.3, Intel.
+The open check list is `results/version-2/handcheck.csv`, with pictures in `results/version-2/sheets/`.
+
+![The test app window of version 2](results/version-2/testapp/testapp-window.png)
 
 ## Why version 1 failed
 
@@ -67,7 +128,7 @@ Source: `results/summary.json`, from [this run](https://github.com/danielpuri190
 Descriptions (AXDescription and AXHelp) were not found in 67 of 79 cases (84.8%).
 Many are icon names. Some are single digits that text recognition cannot read.
 
-## The planted check
+## The planted check of version 1
 
 The test app plants 4 differences of each kind and has 20 normal controls.
 The tool found 12 of 12 with 0 false alarms, on the CI runner with a real window capture (`results/check.txt`).
@@ -103,7 +164,7 @@ The starting point is [Do GUI Agents Believe Their Eyes?](https://arxiv.org/abs/
 | What is counted | Android structure nodes (10.6%, quoted from CLAY) | Text of AX elements in Mac windows | Not the same quantity |
 | Who measured 10.6% | CLAY (Li et al. 2022), human re-annotation of RICO screens. The paper quotes it | A program, then a check by Claude Opus | The paper did not measure it |
 | Up to 0.88 | Share of stale live web probes where a model follows the old value | No model is used | Model behaviour, not tree quality |
-| Mac apps | No share is given. Desktop probes are ScreenSpot-Pro screenshots with an edited structure | 8 Apple apps | We could not compare |
+| Mac apps | No share is given. Desktop probes are ScreenSpot-Pro screenshots with an edited structure | 8 Apple apps, then 12 held-out ones | We could not compare |
 
 [Screen2AX](https://arxiv.org/abs/2507.16704) studies macOS accessibility.
 It reports how many apps have full, partial or no metadata, and shows hidden elements as examples.
@@ -138,6 +199,7 @@ try VNImageRequestHandler(cgImage: image).perform([request])
 - One window, one moment, one runner, English only.
 - Version 1 has the four causes of wrong findings above.
 - Version 2 can say `unreadable` where a person can read the text. A button that shows only an icon, but has a title in the tree, is also `unreadable`.
+- Version 2 calls a row `tree-only` when the app gives a hidden row a frame of size zero.
 - Version 2 does not report `screen-only` text of 1 or 2 characters.
 
 ## Credits

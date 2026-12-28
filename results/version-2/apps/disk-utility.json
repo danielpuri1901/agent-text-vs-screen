@@ -1,0 +1,56 @@
+{
+  "app" : "Disk Utility",
+  "attempt" : 1,
+  "descriptions" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 0,
+    "total" : 19,
+    "tree_only" : 17,
+    "unreadable" : 0,
+    "visible" : 2
+  },
+  "displayed" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 0,
+    "total" : 45,
+    "tree_only" : 0,
+    "unreadable" : 0,
+    "visible" : 45
+  },
+  "error" : "",
+  "findings" : [
+
+  ],
+  "group" : "held-out",
+  "image" : "disk-utility.png",
+  "nodes" : 80,
+  "ocr_lines" : 44,
+  "screen_only" : 0,
+  "status" : "ok",
+  "unreadable" : [
+    {
+      "frame" : [
+        664,
+        293,
+        59,
+        18
+      ],
+      "kind" : "unreadable",
+      "near" : [
+        "AXStaticText: /",
+        "AXStaticText: Type:",
+        "AXWindow: Disk Utility"
+      ],
+      "role" : "",
+      "screen_text" : "/ Туре:",
+      "tree_text" : ""
+    }
+  ],
+  "unreadable_lines" : 1,
+  "window" : [
+    1102,
+    522
+  ]
+}

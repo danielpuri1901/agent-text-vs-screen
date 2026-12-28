@@ -1,0 +1,1426 @@
+{
+  "app" : "Activity Monitor",
+  "attempt" : 3,
+  "descriptions" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 0,
+    "total" : 20,
+    "tree_only" : 15,
+    "unreadable" : 0,
+    "visible" : 5
+  },
+  "displayed" : {
+    "changed" : 151,
+    "differs" : 0,
+    "scrolled_away" : 65,
+    "total" : 300,
+    "tree_only" : 0,
+    "unreadable" : 0,
+    "visible" : 84
+  },
+  "error" : "",
+  "findings" : [
+    {
+      "frame" : [
+        237,
+        521,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXStaticText: 0.0",
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        493,
+        521,
+        96,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXStaticText: 0",
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0"
+    },
+    {
+      "frame" : [
+        608,
+        521,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXStaticText: 0.0",
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        700,
+        521,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXStaticText: 0.00",
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.00"
+    },
+    {
+      "frame" : [
+        849,
+        521,
+        78,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXStaticText: runner",
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "runner"
+    },
+    {
+      "frame" : [
+        237,
+        545,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXStaticText: User: | Percentage of total CPU utilized in performing tasks for the user",
+        "AXStaticText: System: | Percentage of total CPU utilized in performing tasks for the system",
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        416,
+        545,
+        58,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXStaticText: CPU LOAD",
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "3"
+    },
+    {
+      "frame" : [
+        493,
+        545,
+        96,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXStaticText: Threads: | Total number of threads on the system",
+        "AXStaticText: Processes: | Total number of processes on the system",
+        "AXStaticText: CPU LOAD",
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0"
+    },
+    {
+      "frame" : [
+        608,
+        545,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXStaticText: Threads: | Total number of threads on the system",
+        "AXStaticText: Processes: | Total number of processes on the system",
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        700,
+        545,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXStaticText: 551 | 0",
+        "AXStaticText: 557 | 0",
+        "AXStaticText: 1,641 | 0",
+        "AXStaticText: 1,648 | 0",
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.00"
+    },
+    {
+      "frame" : [
+        849,
+        545,
+        78,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "runner"
+    },
+    {
+      "frame" : [
+        237,
+        569,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXStaticText: User: | Percentage of total CPU utilized in performing tasks for the user",
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        493,
+        569,
+        96,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXStaticText: Processes: | Total number of processes on the system",
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0"
+    },
+    {
+      "frame" : [
+        608,
+        569,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXStaticText: Processes: | Total number of processes on the system",
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        700,
+        569,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXStaticText: 551 | 0",
+        "AXStaticText: 557 | 0",
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.00"
+    },
+    {
+      "frame" : [
+        849,
+        569,
+        78,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "runner"
+    },
+    {
+      "frame" : [
+        237,
+        593,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        416,
+        593,
+        58,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "3"
+    },
+    {
+      "frame" : [
+        493,
+        593,
+        96,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0"
+    },
+    {
+      "frame" : [
+        608,
+        593,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        700,
+        593,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.00"
+    },
+    {
+      "frame" : [
+        849,
+        593,
+        78,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "runner"
+    },
+    {
+      "frame" : [
+        237,
+        617,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        416,
+        617,
+        58,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "3"
+    },
+    {
+      "frame" : [
+        608,
+        617,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        700,
+        617,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.00"
+    },
+    {
+      "frame" : [
+        849,
+        617,
+        78,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "runner"
+    },
+    {
+      "frame" : [
+        237,
+        641,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        416,
+        641,
+        58,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "3"
+    },
+    {
+      "frame" : [
+        608,
+        641,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        700,
+        641,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.00"
+    },
+    {
+      "frame" : [
+        849,
+        641,
+        78,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXWindow: Activity Monitor – My Processes"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "runner"
+    },
+    {
+      "frame" : [
+        237,
+        665,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        608,
+        665,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        700,
+        665,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.00"
+    },
+    {
+      "frame" : [
+        849,
+        665,
+        78,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "runner"
+    },
+    {
+      "frame" : [
+        237,
+        689,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        493,
+        689,
+        96,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0"
+    },
+    {
+      "frame" : [
+        608,
+        689,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        700,
+        689,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.00"
+    },
+    {
+      "frame" : [
+        849,
+        689,
+        78,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "runner"
+    },
+    {
+      "frame" : [
+        237,
+        713,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        493,
+        713,
+        96,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0"
+    },
+    {
+      "frame" : [
+        608,
+        713,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        849,
+        713,
+        78,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "runner"
+    },
+    {
+      "frame" : [
+        237,
+        737,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        608,
+        737,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        700,
+        737,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.00"
+    },
+    {
+      "frame" : [
+        849,
+        737,
+        78,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "runner"
+    },
+    {
+      "frame" : [
+        237,
+        761,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        493,
+        761,
+        96,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0"
+    },
+    {
+      "frame" : [
+        608,
+        761,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        700,
+        761,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.00"
+    },
+    {
+      "frame" : [
+        849,
+        761,
+        78,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "runner"
+    },
+    {
+      "frame" : [
+        237,
+        785,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        493,
+        785,
+        96,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0"
+    },
+    {
+      "frame" : [
+        608,
+        785,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        700,
+        785,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.00"
+    },
+    {
+      "frame" : [
+        849,
+        785,
+        78,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "runner"
+    },
+    {
+      "frame" : [
+        237,
+        809,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        493,
+        809,
+        96,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "1"
+    },
+    {
+      "frame" : [
+        608,
+        809,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    },
+    {
+      "frame" : [
+        700,
+        809,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.00"
+    },
+    {
+      "frame" : [
+        849,
+        809,
+        78,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "runner"
+    },
+    {
+      "frame" : [
+        237,
+        833,
+        73,
+        16
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        80,
+        960,
+        443
+      ],
+      "tree_text" : "0.0"
+    }
+  ],
+  "group" : "old",
+  "image" : "activity-monitor.png",
+  "nodes" : 962,
+  "ocr_lines" : 176,
+  "screen_only" : 0,
+  "status" : "ok",
+  "unreadable" : [
+
+  ],
+  "unreadable_lines" : 0,
+  "window" : [
+    960,
+    640
+  ]
+}

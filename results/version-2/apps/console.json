@@ -1,0 +1,56 @@
+{
+  "app" : "Console",
+  "attempt" : 1,
+  "descriptions" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 0,
+    "total" : 19,
+    "tree_only" : 14,
+    "unreadable" : 0,
+    "visible" : 5
+  },
+  "displayed" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 0,
+    "total" : 24,
+    "tree_only" : 0,
+    "unreadable" : 1,
+    "visible" : 23
+  },
+  "error" : "",
+  "findings" : [
+
+  ],
+  "group" : "held-out",
+  "image" : "console.png",
+  "nodes" : 63,
+  "ocr_lines" : 25,
+  "screen_only" : 0,
+  "status" : "ok",
+  "unreadable" : [
+    {
+      "frame" : [
+        190,
+        57,
+        30,
+        18
+      ],
+      "kind" : "unreadable",
+      "near" : [
+        "AXButton: Show/Hide Sources | show/hide sidebar",
+        "AXCheckBox: All Messages",
+        "AXWindow: Console – 0 messages"
+      ],
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Show/Hide Sources"
+    }
+  ],
+  "unreadable_lines" : 0,
+  "window" : [
+    1000,
+    500
+  ]
+}

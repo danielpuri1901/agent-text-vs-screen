@@ -1,0 +1,40 @@
+{
+  "app" : "Calculator",
+  "attempt" : 1,
+  "descriptions" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 0,
+    "total" : 24,
+    "tree_only" : 18,
+    "unreadable" : 0,
+    "visible" : 6
+  },
+  "displayed" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 0,
+    "total" : 1,
+    "tree_only" : 0,
+    "unreadable" : 0,
+    "visible" : 1
+  },
+  "error" : "",
+  "findings" : [
+
+  ],
+  "group" : "old",
+  "image" : "calculator.png",
+  "nodes" : 35,
+  "ocr_lines" : 9,
+  "screen_only" : 0,
+  "status" : "ok",
+  "unreadable" : [
+
+  ],
+  "unreadable_lines" : 0,
+  "window" : [
+    198,
+    350
+  ]
+}

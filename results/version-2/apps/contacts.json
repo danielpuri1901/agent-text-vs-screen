@@ -1,0 +1,86 @@
+{
+  "app" : "Contacts",
+  "attempt" : 1,
+  "descriptions" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 0,
+    "total" : 16,
+    "tree_only" : 14,
+    "unreadable" : 0,
+    "visible" : 2
+  },
+  "displayed" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 0,
+    "total" : 9,
+    "tree_only" : 0,
+    "unreadable" : 2,
+    "visible" : 7
+  },
+  "error" : "",
+  "findings" : [
+
+  ],
+  "group" : "held-out",
+  "image" : "contacts.png",
+  "nodes" : 46,
+  "ocr_lines" : 13,
+  "screen_only" : 0,
+  "status" : "ok",
+  "unreadable" : [
+    {
+      "frame" : [
+        663,
+        184,
+        22,
+        12
+      ],
+      "kind" : "unreadable",
+      "near" : [
+        "AXCheckBox: Make FaceTime Audio Call | Call",
+        "AXCheckBox: Make FaceTime Video Call | facetime video call",
+        "AXStaticText: FaceTime",
+        "AXWindow: Contacts"
+      ],
+      "role" : "AXCheckBox",
+      "screen_text" : "",
+      "scroll_area" : [
+        507,
+        179,
+        526,
+        198
+      ],
+      "tree_text" : "Make FaceTime Video Call"
+    },
+    {
+      "frame" : [
+        690,
+        183,
+        17,
+        12
+      ],
+      "kind" : "unreadable",
+      "near" : [
+        "AXCheckBox: Make FaceTime Audio Call | Call",
+        "AXCheckBox: Make FaceTime Video Call | facetime video call",
+        "AXWindow: Contacts"
+      ],
+      "role" : "AXCheckBox",
+      "screen_text" : "",
+      "scroll_area" : [
+        507,
+        179,
+        526,
+        198
+      ],
+      "tree_text" : "Make FaceTime Audio Call"
+    }
+  ],
+  "unreadable_lines" : 0,
+  "window" : [
+    1033,
+    438
+  ]
+}

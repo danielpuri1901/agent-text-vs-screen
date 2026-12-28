@@ -1,0 +1,376 @@
+{
+  "app" : "System Settings",
+  "attempt" : 4,
+  "descriptions" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 0,
+    "total" : 20,
+    "tree_only" : 12,
+    "unreadable" : 0,
+    "visible" : 8
+  },
+  "displayed" : {
+    "changed" : 0,
+    "differs" : 0,
+    "scrolled_away" : 1,
+    "total" : 33,
+    "tree_only" : 15,
+    "unreadable" : 0,
+    "visible" : 17
+  },
+  "error" : "",
+  "findings" : [
+    {
+      "frame" : [
+        15,
+        616,
+        89,
+        24
+      ],
+      "kind" : "scrolled-away",
+      "near" : [
+        "AXStaticText: Wallpaper",
+        "AXOutline: Sidebar"
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        90,
+        215,
+        535
+      ],
+      "tree_text" : "Wallpaper"
+    },
+    {
+      "frame" : [
+        -602,
+        882,
+        0,
+        0
+      ],
+      "kind" : "tree-only",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        90,
+        215,
+        535
+      ],
+      "tree_text" : "Notifications"
+    },
+    {
+      "frame" : [
+        -602,
+        882,
+        0,
+        0
+      ],
+      "kind" : "tree-only",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        90,
+        215,
+        535
+      ],
+      "tree_text" : "Sound"
+    },
+    {
+      "frame" : [
+        -602,
+        882,
+        0,
+        0
+      ],
+      "kind" : "tree-only",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        90,
+        215,
+        535
+      ],
+      "tree_text" : "Focus"
+    },
+    {
+      "frame" : [
+        -602,
+        882,
+        0,
+        0
+      ],
+      "kind" : "tree-only",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        90,
+        215,
+        535
+      ],
+      "tree_text" : "Screen Time"
+    },
+    {
+      "frame" : [
+        -602,
+        882,
+        0,
+        0
+      ],
+      "kind" : "tree-only",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        90,
+        215,
+        535
+      ],
+      "tree_text" : "Lock Screen"
+    },
+    {
+      "frame" : [
+        -602,
+        882,
+        0,
+        0
+      ],
+      "kind" : "tree-only",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        90,
+        215,
+        535
+      ],
+      "tree_text" : "Privacy & Security"
+    },
+    {
+      "frame" : [
+        -602,
+        882,
+        0,
+        0
+      ],
+      "kind" : "tree-only",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        90,
+        215,
+        535
+      ],
+      "tree_text" : "Login Password"
+    },
+    {
+      "frame" : [
+        -602,
+        882,
+        0,
+        0
+      ],
+      "kind" : "tree-only",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        90,
+        215,
+        535
+      ],
+      "tree_text" : "Users & Groups"
+    },
+    {
+      "frame" : [
+        -602,
+        882,
+        0,
+        0
+      ],
+      "kind" : "tree-only",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        90,
+        215,
+        535
+      ],
+      "tree_text" : "Internet Accounts"
+    },
+    {
+      "frame" : [
+        -602,
+        882,
+        0,
+        0
+      ],
+      "kind" : "tree-only",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        90,
+        215,
+        535
+      ],
+      "tree_text" : "Game Center"
+    },
+    {
+      "frame" : [
+        -602,
+        882,
+        0,
+        0
+      ],
+      "kind" : "tree-only",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        90,
+        215,
+        535
+      ],
+      "tree_text" : "iCloud"
+    },
+    {
+      "frame" : [
+        -602,
+        882,
+        0,
+        0
+      ],
+      "kind" : "tree-only",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        90,
+        215,
+        535
+      ],
+      "tree_text" : "Wallet & Apple Pay"
+    },
+    {
+      "frame" : [
+        -602,
+        882,
+        0,
+        0
+      ],
+      "kind" : "tree-only",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        90,
+        215,
+        535
+      ],
+      "tree_text" : "Keyboard"
+    },
+    {
+      "frame" : [
+        -602,
+        882,
+        0,
+        0
+      ],
+      "kind" : "tree-only",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        90,
+        215,
+        535
+      ],
+      "tree_text" : "Mouse"
+    },
+    {
+      "frame" : [
+        -602,
+        882,
+        0,
+        0
+      ],
+      "kind" : "tree-only",
+      "near" : [
+
+      ],
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "scroll_area" : [
+        0,
+        90,
+        215,
+        535
+      ],
+      "tree_text" : "Printers & Scanners"
+    }
+  ],
+  "group" : "old",
+  "image" : "system-settings.png",
+  "nodes" : 177,
+  "ocr_lines" : 31,
+  "screen_only" : 0,
+  "status" : "ok",
+  "unreadable" : [
+
+  ],
+  "unreadable_lines" : 0,
+  "window" : [
+    715,
+    625
+  ]
+}
