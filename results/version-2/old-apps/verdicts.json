@@ -1,0 +1,12 @@
+{
+  "checked" : 88,
+  "right_but_caused_by_delay" : 0,
+  "verdicts" : {
+    "right" : 70,
+    "wrong" : 18
+  },
+  "wrong_by_cause" : {
+    "frame of size zero" : 15,
+    "wrapped file names" : 3
+  }
+}

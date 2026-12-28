@@ -1,0 +1,117 @@
+id,app,kind,tree_text,screen_text,near,verdict,note
+1,Activity Monitor,scrolled-away,0.0,,"AXStaticText: 0.0
+AXWindow: Activity Monitor – My Processes",right,The row is outside the visible part of its list.
+2,Activity Monitor,scrolled-away,0,,"AXStaticText: 0
+AXWindow: Activity Monitor – My Processes",right,The row is outside the visible part of its list.
+3,Activity Monitor,scrolled-away,0.0,,"AXStaticText: 0.0
+AXWindow: Activity Monitor – My Processes",right,The row is outside the visible part of its list.
+4,Activity Monitor,scrolled-away,0.00,,"AXStaticText: 0.00
+AXWindow: Activity Monitor – My Processes",right,The row is outside the visible part of its list.
+5,Activity Monitor,scrolled-away,runner,,"AXStaticText: runner
+AXWindow: Activity Monitor – My Processes",right,The row is outside the visible part of its list.
+6,Activity Monitor,scrolled-away,0.0,,"AXStaticText: User: | Percentage of total CPU utilized in performing tasks for the user
+AXStaticText: System: | Percentage of total CPU utilized in performing tasks for the system
+AXWindow: Activity Monitor – My Processes",right,The row is outside the visible part of its list.
+7,Activity Monitor,scrolled-away,3,,"AXStaticText: CPU LOAD
+AXWindow: Activity Monitor – My Processes",right,The row is outside the visible part of its list.
+8,Activity Monitor,scrolled-away,0,,"AXStaticText: Threads: | Total number of threads on the system
+AXStaticText: Processes: | Total number of processes on the system
+AXStaticText: CPU LOAD
+AXWindow: Activity Monitor – My Processes",right,The row is outside the visible part of its list.
+9,Activity Monitor,scrolled-away,0.0,,"AXStaticText: Threads: | Total number of threads on the system
+AXStaticText: Processes: | Total number of processes on the system
+AXWindow: Activity Monitor – My Processes",right,The row is outside the visible part of its list.
+10,Activity Monitor,scrolled-away,0.00,,"AXStaticText: 551 | 0
+AXStaticText: 557 | 0
+AXStaticText: 1,641 | 0
+AXStaticText: 1,648 | 0
+AXWindow: Activity Monitor – My Processes",right,The row is outside the visible part of its list.
+11,Activity Monitor,scrolled-away,runner,,AXWindow: Activity Monitor – My Processes,right,The row is outside the visible part of its list.
+12,Activity Monitor,scrolled-away,0.0,,"AXStaticText: User: | Percentage of total CPU utilized in performing tasks for the user
+AXWindow: Activity Monitor – My Processes",right,The row is outside the visible part of its list.
+13,Activity Monitor,scrolled-away,0,,"AXStaticText: Processes: | Total number of processes on the system
+AXWindow: Activity Monitor – My Processes",right,The row is outside the visible part of its list.
+14,Activity Monitor,scrolled-away,0.0,,"AXStaticText: Processes: | Total number of processes on the system
+AXWindow: Activity Monitor – My Processes",right,The row is outside the visible part of its list.
+15,Activity Monitor,scrolled-away,0.00,,"AXStaticText: 551 | 0
+AXStaticText: 557 | 0
+AXWindow: Activity Monitor – My Processes",right,The row is outside the visible part of its list.
+16,Activity Monitor,scrolled-away,runner,,AXWindow: Activity Monitor – My Processes,right,The row is outside the visible part of its list.
+17,Activity Monitor,scrolled-away,0.0,,AXWindow: Activity Monitor – My Processes,right,The row is outside the visible part of its list.
+18,Activity Monitor,scrolled-away,3,,AXWindow: Activity Monitor – My Processes,right,The row is outside the visible part of its list.
+19,Activity Monitor,scrolled-away,0,,AXWindow: Activity Monitor – My Processes,right,The row is outside the visible part of its list.
+20,Activity Monitor,scrolled-away,0.0,,AXWindow: Activity Monitor – My Processes,right,The row is outside the visible part of its list.
+21,Activity Monitor,scrolled-away,0.00,,AXWindow: Activity Monitor – My Processes,right,The row is outside the visible part of its list.
+22,Activity Monitor,scrolled-away,runner,,AXWindow: Activity Monitor – My Processes,right,The row is outside the visible part of its list.
+23,Activity Monitor,scrolled-away,0.0,,AXWindow: Activity Monitor – My Processes,right,The row is outside the visible part of its list.
+24,Activity Monitor,scrolled-away,3,,AXWindow: Activity Monitor – My Processes,right,The row is outside the visible part of its list.
+25,Activity Monitor,scrolled-away,0.0,,AXWindow: Activity Monitor – My Processes,right,The row is outside the visible part of its list.
+26,Activity Monitor,scrolled-away,0.00,,AXWindow: Activity Monitor – My Processes,right,The row is outside the visible part of its list.
+27,Activity Monitor,scrolled-away,runner,,AXWindow: Activity Monitor – My Processes,right,The row is outside the visible part of its list.
+28,Activity Monitor,scrolled-away,0.0,,AXWindow: Activity Monitor – My Processes,right,The row is outside the visible part of its list.
+29,Activity Monitor,scrolled-away,3,,AXWindow: Activity Monitor – My Processes,right,The row is outside the visible part of its list.
+30,Activity Monitor,scrolled-away,0.0,,AXWindow: Activity Monitor – My Processes,right,The row is outside the visible part of its list.
+31,Activity Monitor,scrolled-away,0.00,,AXWindow: Activity Monitor – My Processes,right,The row is outside the visible part of its list.
+32,Activity Monitor,scrolled-away,runner,,AXWindow: Activity Monitor – My Processes,right,The row is outside the visible part of its list.
+33,Activity Monitor,scrolled-away,0.0,,,right,The row is outside the visible part of its list.
+34,Activity Monitor,scrolled-away,0.0,,,right,The row is outside the visible part of its list.
+35,Activity Monitor,scrolled-away,0.00,,,right,The row is outside the visible part of its list.
+36,Activity Monitor,scrolled-away,runner,,,right,The row is outside the visible part of its list.
+37,Activity Monitor,scrolled-away,0.0,,,right,The row is outside the visible part of its list.
+38,Activity Monitor,scrolled-away,0,,,right,The row is outside the visible part of its list.
+39,Activity Monitor,scrolled-away,0.0,,,right,The row is outside the visible part of its list.
+40,Activity Monitor,scrolled-away,0.00,,,right,The row is outside the visible part of its list.
+41,Activity Monitor,scrolled-away,runner,,,right,The row is outside the visible part of its list.
+42,Activity Monitor,scrolled-away,0.0,,,right,The row is outside the visible part of its list.
+43,Activity Monitor,scrolled-away,0,,,right,The row is outside the visible part of its list.
+44,Activity Monitor,scrolled-away,0.0,,,right,The row is outside the visible part of its list.
+45,Activity Monitor,scrolled-away,runner,,,right,The row is outside the visible part of its list.
+46,Activity Monitor,scrolled-away,0.0,,,right,The row is outside the visible part of its list.
+47,Activity Monitor,scrolled-away,0.0,,,right,The row is outside the visible part of its list.
+48,Activity Monitor,scrolled-away,0.00,,,right,The row is outside the visible part of its list.
+49,Activity Monitor,scrolled-away,runner,,,right,The row is outside the visible part of its list.
+50,Activity Monitor,scrolled-away,0.0,,,right,The row is outside the visible part of its list.
+51,Activity Monitor,scrolled-away,0,,,right,The row is outside the visible part of its list.
+52,Activity Monitor,scrolled-away,0.0,,,right,The row is outside the visible part of its list.
+53,Activity Monitor,scrolled-away,0.00,,,right,The row is outside the visible part of its list.
+54,Activity Monitor,scrolled-away,runner,,,right,The row is outside the visible part of its list.
+55,Activity Monitor,scrolled-away,0.0,,,right,The row is outside the visible part of its list.
+56,Activity Monitor,scrolled-away,0,,,right,The row is outside the visible part of its list.
+57,Activity Monitor,scrolled-away,0.0,,,right,The row is outside the visible part of its list.
+58,Activity Monitor,scrolled-away,0.00,,,right,The row is outside the visible part of its list.
+59,Activity Monitor,scrolled-away,runner,,,right,The row is outside the visible part of its list.
+60,Activity Monitor,scrolled-away,0.0,,,right,The row is outside the visible part of its list.
+61,Activity Monitor,scrolled-away,1,,,right,The row is outside the visible part of its list.
+62,Activity Monitor,scrolled-away,0.0,,,right,The row is outside the visible part of its list.
+63,Activity Monitor,scrolled-away,0.00,,,right,The row is outside the visible part of its list.
+64,Activity Monitor,scrolled-away,runner,,,right,The row is outside the visible part of its list.
+65,Activity Monitor,scrolled-away,0.0,,,right,The row is outside the visible part of its list.
+66,Finder,scrolled-away,Purple,,,right,The row is outside the visible part of its list.
+67,Finder,scrolled-away,Gray,,,right,The row is outside the visible part of its list.
+68,Finder,scrolled-away,All Tags…,,,right,The row is outside the visible part of its list.
+69,Finder,screen-only,,еxес,"AXImage: APFSUserAgent | APFSUserAgent
+AXWindow: CoreServices
+AXList: icon view",right,The icon shows the word exec. It is part of the drawing and not in the tree.
+70,Finder,screen-only,,appplaceholdersy ArchivingExceptio AskToMessagesH,"AXWindow: CoreServices
+AXList: icon view",wrong,The picture shows a wrapped name or parts of neighbouring file names. The tree holds the full names of other icons, so probably of these too. The report does not store it. Undecided counts as wrong.
+71,Finder,screen-only,,AppleScript Utility ApplicationFirewa,"AXWindow: CoreServices
+AXList: icon view",wrong,The picture shows a wrapped name or parts of neighbouring file names. The tree holds the full names of other icons, so probably of these too. The report does not store it. Undecided counts as wrong.
+72,Finder,screen-only,,Il.bundle,"AXWindow: CoreServices
+AXList: icon view",wrong,The picture shows a wrapped name or parts of neighbouring file names. The tree holds the full names of other icons, so probably of these too. The report does not store it. Undecided counts as wrong.
+73,System Settings,scrolled-away,Wallpaper,,"AXStaticText: Wallpaper
+AXOutline: Sidebar",right,Cut at the lower edge of the sidebar. Only the tops of the letters are visible.
+74,System Settings,tree-only,Notifications,,,wrong,"Wrong kind: the text is not visible, but the row is scrolled away. The app gives it a frame of size zero."
+75,System Settings,tree-only,Sound,,,wrong,"Wrong kind: the text is not visible, but the row is scrolled away. The app gives it a frame of size zero."
+76,System Settings,tree-only,Focus,,,wrong,"Wrong kind: the text is not visible, but the row is scrolled away. The app gives it a frame of size zero."
+77,System Settings,tree-only,Screen Time,,,wrong,"Wrong kind: the text is not visible, but the row is scrolled away. The app gives it a frame of size zero."
+78,System Settings,tree-only,Lock Screen,,,wrong,"Wrong kind: the text is not visible, but the row is scrolled away. The app gives it a frame of size zero."
+79,System Settings,tree-only,Privacy & Security,,,wrong,"Wrong kind: the text is not visible, but the row is scrolled away. The app gives it a frame of size zero."
+80,System Settings,tree-only,Login Password,,,wrong,"Wrong kind: the text is not visible, but the row is scrolled away. The app gives it a frame of size zero."
+81,System Settings,tree-only,Users & Groups,,,wrong,"Wrong kind: the text is not visible, but the row is scrolled away. The app gives it a frame of size zero."
+82,System Settings,tree-only,Internet Accounts,,,wrong,"Wrong kind: the text is not visible, but the row is scrolled away. The app gives it a frame of size zero."
+83,System Settings,tree-only,Game Center,,,wrong,"Wrong kind: the text is not visible, but the row is scrolled away. The app gives it a frame of size zero."
+84,System Settings,tree-only,iCloud,,,wrong,"Wrong kind: the text is not visible, but the row is scrolled away. The app gives it a frame of size zero."
+85,System Settings,tree-only,Wallet & Apple Pay,,,wrong,"Wrong kind: the text is not visible, but the row is scrolled away. The app gives it a frame of size zero."
+86,System Settings,tree-only,Keyboard,,,wrong,"Wrong kind: the text is not visible, but the row is scrolled away. The app gives it a frame of size zero."
+87,System Settings,tree-only,Mouse,,,wrong,"Wrong kind: the text is not visible, but the row is scrolled away. The app gives it a frame of size zero."
+88,System Settings,tree-only,Printers & Scanners,,,wrong,"Wrong kind: the text is not visible, but the row is scrolled away. The app gives it a frame of size zero."

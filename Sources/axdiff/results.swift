@@ -73,7 +73,8 @@ func countVerdicts(_ results: URL) throws {
                              types: ["verdict": .string, "note": .string]).rows
     let checked = rows.compactMap { row in (row["verdict"] as? String).map { ($0, row["note"] as? String ?? "") } }
     let causes = [("single character not read", "missed the single"), ("neighbours joined", "Recognition joined"),
-                  ("misread words", "is a recognition error"), ("scrolled row over another panel", "panel below the table")]
+                  ("misread words", "is a recognition error"), ("scrolled row over another panel", "panel below the table"),
+                  ("frame of size zero", "frame of size zero"), ("wrapped file names", "wrapped name")]
     func cause(_ note: String) -> String { causes.first { note.contains($0.1) }?.0 ?? "other" }
     try writeJSON(Verdicts(checked: checked.count,
                            verdicts: Dictionary(grouping: checked, by: \.0).mapValues(\.count),

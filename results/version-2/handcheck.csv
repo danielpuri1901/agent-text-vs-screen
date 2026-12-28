@@ -1,17 +1,17 @@
 id,app,kind,tree_text,screen_text,near,verdict,note
-1,"System Information",scrolled-away,"Language & Region","","",,
-2,"System Information",scrolled-away,"Logs","","",,
-3,"System Information",scrolled-away,"Preference Panes","","",,
-4,"System Information",scrolled-away,"Installations","","",,
-5,"System Information",scrolled-away,"Raw Support","","",,
-6,"System Information",scrolled-away,"SmartCards","","",,
-7,"System Information",scrolled-away,"Startup Items","","",,
-8,"System Information",scrolled-away,"Frameworks","","AXTextField: Fonts
+1,System Information,scrolled-away,Language & Region,,,right,The row is below the visible part of the sidebar.
+2,System Information,scrolled-away,Logs,,,right,The row is below the visible part of the sidebar.
+3,System Information,scrolled-away,Preference Panes,,,right,The row is below the visible part of the sidebar.
+4,System Information,scrolled-away,Installations,,,right,The row is below the visible part of the sidebar.
+5,System Information,scrolled-away,Raw Support,,,right,The row is below the visible part of the sidebar.
+6,System Information,scrolled-away,SmartCards,,,right,The row is below the visible part of the sidebar.
+7,System Information,scrolled-away,Startup Items,,,right,The row is below the visible part of the sidebar.
+8,System Information,scrolled-away,Frameworks,,"AXTextField: Fonts
 AXTextField: Frameworks
 AXScrollArea: Contents | Lists the sections available in the system profile
-AXWindow: Mac mini",,
-9,"System Information",scrolled-away,"Profiles","","",,
-10,"System Information",scrolled-away,"Printer Software","","",,
-11,"System Information",scrolled-away,"Managed Client","","",,
-12,"System Information",scrolled-away,"Sync Services","","",,
-13,"System Information",scrolled-away,"Legacy Software","","",,
+AXWindow: Mac mini",right,Cut at the lower edge of the sidebar. Only the tops of the letters are visible.
+9,System Information,scrolled-away,Profiles,,,right,The row is below the visible part of the sidebar.
+10,System Information,scrolled-away,Printer Software,,,right,The row is below the visible part of the sidebar.
+11,System Information,scrolled-away,Managed Client,,,right,The row is below the visible part of the sidebar.
+12,System Information,scrolled-away,Sync Services,,,right,The row is below the visible part of the sidebar.
+13,System Information,scrolled-away,Legacy Software,,,right,The row is below the visible part of the sidebar.

@@ -1,21 +1,36 @@
 # agent-text-vs-screen
 
-Version 1 of this tool failed its own rule.
-It found 12 of 12 planted differences in our test app.
-But 21 of 100 findings on Apple apps were wrong, and the limit was 10.
-So do not use its numbers as facts about Mac apps.
-
 Agents often trust the accessibility (AX) tree of an app.
 This Swift tool reads the tree of one Mac window, reads the text in a picture of the same window, and lists where they disagree.
-Version 2 is [registered](#version-2-registered-before-its-first-run-on-apple-apps), and it has run once.
-Its findings are not checked yet.
 
-## Version 2: result, not checked yet
+## Result
+
+**Version 1 failed.**
+It found 12 of 12 planted differences in our test app.
+But 21 of 100 findings on Apple apps were wrong, and the limit was 10.
+
+**Version 2 passed its rule, but on a weak test.**
+It found 31 of 31 planted differences.
+On 10 Apple apps that version 1 never saw, it reported 13 findings, and none was wrong.
+All 13 are of one kind and in one app, so this does not show that the tool is reliable.
+On the old apps, 18 of 88 findings were wrong. The rule does not cover these apps, but the error rate is too high.
+
+What we learned about the 10 new apps:
+
+- Of 185 tree texts, 13 (7%) were scrolled away. All 13 are in System Information.
+- The tool found no other text that was in the tree but not on screen.
+- 3 more texts are names of buttons. The pictures of Console and Contacts show only icons there. The tool calls them `unreadable`, so it is too careful here.
+
+The baseline is 10.6% of the nodes on Android screens without a visible counterpart.
+It counts something else, so do not rank the two numbers.
+
+Claude Opus made all checks by looking at the pictures. No person has checked them.
+
+## Version 2 in detail
 
 Version 2 ran once, after its [registration](#version-2-registered-before-its-first-run-on-apple-apps).
 The planted check found 31 of 31 differences with 0 false alarms (`results/version-2/check.txt`).
 With a planted bug that ignores `differs`, the same check [failed with 7 misses](https://github.com/danielpuri1901/agent-text-vs-screen/actions/runs/52295979942) on the runner.
-The findings on Apple apps are not checked yet, so we cannot say if version 2 passes its rule.
 
 Held-out apps, which version 1 never saw:
 
@@ -35,13 +50,10 @@ Held-out apps, which version 1 never saw:
 | System Information | 55 | 0 (0%) | 13 (23.6%) | 23.6% | 0 | 0 | 0 |
 | All | 185 | 0 (0%) | 13 (7%) | 7% | 0 | 3 | 0 |
 
-Of 185 tree texts, the tool calls 13 scrolled away (7%). It found none that is in view but not visible.
-The 10.6% of the Android study counts something else, so do not rank the two numbers.
-
-This is a weak test.
-There are only 13 findings, all of one kind and all in one app.
-So the check covers these 13, and 2 wrong ones are enough to fail.
-It says nothing about `tree-only`, `differs` or `screen-only` on held-out apps.
+The checker found 13 of 13 findings right (`results/version-2/verdicts.json`).
+The rule allowed at most 10% wrong.
+The check says nothing about `tree-only`, `differs` or `screen-only` on held-out apps, because the tool reported none.
+Nobody checked the texts that the tool calls visible.
 
 - Automator and Chess showed a dialog, so they count as failed.
 - Calendar and Reminders showed their welcome screens.
@@ -61,12 +73,19 @@ The 8 apps of version 1, reported apart because we knew their errors:
 | TextEdit | 2 | 0 (0%) | 0 (0%) | 0% | 0 | 0 | 0 |
 | All | 371 | 15 (4%) | 69 (18.6%) | 22.6% | 151 | 0 | 4 |
 
+After the run we also checked all 88 findings on these apps. This check was not registered.
+70 are right and 18 are wrong (`results/version-2/old-apps/verdicts.json`):
+
+- 15 are list rows in System Settings. The app gives these rows a frame of size zero, so the tool cannot see that they are scrolled away. It calls them `tree-only`. The text is not visible, but the kind is wrong.
+- 3 are parts of file names in Finder that the tool calls `screen-only`. The full names are probably in the tree, as for other icons, but the report does not store this. What the checker cannot decide counts as wrong.
+
+We saw this after the run and did not change the rule.
+
 - In Activity Monitor, 151 of 300 texts changed during the reading, even in the best of five tries. The tool says nothing about them.
-- All 15 `tree-only` findings are list rows in System Settings. The app gives these rows a frame of size zero, so the tool cannot see that they are scrolled away. We saw this after the run and did not change the rule.
 - Version 1 counted 64.6% on these apps. Version 2 counts 22.6%.
 
 Sources: `results/version-2/summary.json` and `results/version-2/apps/`, from [this run](https://github.com/danielpuri1901/agent-text-vs-screen/actions/runs/52297843804) on macOS 15.8.3, Intel.
-The open check list is `results/version-2/handcheck.csv`, with pictures in `results/version-2/sheets/`.
+The verdicts are in `results/version-2/handcheck.csv`, with pictures in `results/version-2/sheets/`.
 
 ![The test app window of version 2](results/version-2/testapp/testapp-window.png)
 
@@ -146,6 +165,7 @@ You need macOS 14 or later and the Command Line Tools.
 swift build
 .build/debug/check                               # starts the test app and checks the tool
 .build/debug/axdiff verdicts results             # counts the verdicts of version 1
+.build/debug/axdiff verdicts results/version-2   # counts the verdicts of version 2
 .build/debug/axdiff summary results/version-2    # rebuilds the summary of version 2
 ```
 

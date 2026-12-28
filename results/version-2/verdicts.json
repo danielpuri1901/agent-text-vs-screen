@@ -1,0 +1,10 @@
+{
+  "checked" : 13,
+  "right_but_caused_by_delay" : 0,
+  "verdicts" : {
+    "right" : 13
+  },
+  "wrong_by_cause" : {
+
+  }
+}
