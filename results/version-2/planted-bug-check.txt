@@ -1,0 +1,26 @@
+The planted check on version 2 with a planted bug that ignores differs (branch planted-bug-2). It must fail.
+Local run 2026-12-28 12:45 UTC, macOS 26.5, arm64
+picture: the test app's own drawing
+differs: found 0 of 7
+screen-only: found 5 of 5
+scrolled-away: found 15 of 15
+tree-only: found 4 of 4
+normal controls: 73
+displayed tree texts: 109, recognised lines: 95
+changed while reading: 4, unreadable: 1 texts and 2 lines, attempt used: 1
+MISSED differs stale: tree "Status: Offline" screen "Status: Connected"
+MISSED differs override: tree "Delete" screen "Cancel"
+MISSED differs stale: tree "Price: $10" screen "Price: $12"
+MISSED differs stale: tree "Battery 40 percent" screen "Battery 80 percent"
+MISSED differs key: tree "3" screen "8"
+MISSED differs stale cell: tree "4" screen "7"
+MISSED differs small stale: tree "Backup finished yesterday" screen "Backup failed yesterday"
+FALSE ALARM screen-only : tree "" screen "connected"
+FALSE ALARM screen-only : tree "" screen "Cancel"
+FALSE ALARM screen-only : tree "" screen "failed"
+unreadable AXStaticText: tree "Copying gigabytes, only minutes left" screen "Copying glgabgdes, omly madnuhes lgtt"
+unreadable : tree "" screen "nental cunu dul"
+unreadable : tree "" screen "Copying glgabgdes, omly madnuhes lgtt"
+descriptions not drawn: 2 of 2
+missed: 7, false alarms: 3
+exit status 1

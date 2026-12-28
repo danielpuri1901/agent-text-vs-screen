@@ -175,9 +175,13 @@ public struct Picture {
 
     /// The most common colour.
     private func background(_ r: CGRect) -> [Int] {
-        var counts: [[Int]: Int] = [:]
-        for y in Int(r.minY)..<Int(r.maxY) { for x in Int(r.minX)..<Int(r.maxX) { counts[color(x, y), default: 0] += 1 } }
-        return counts.max { $0.value < $1.value }?.key ?? [255, 255, 255]
+        var counts: [Int: Int] = [:]
+        for y in Int(r.minY)..<Int(r.maxY) {
+            let row = bitmap.data!.assumingMemoryBound(to: UInt8.self) + y * bitmap.bytesPerRow
+            for x in Int(r.minX)..<Int(r.maxX) { counts[Int(row[x * 4]) << 16 | Int(row[x * 4 + 1]) << 8 | Int(row[x * 4 + 2]), default: 0] += 1 }
+        }
+        let most = counts.max { $0.value < $1.value }?.key ?? 0xFFFFFF
+        return [most >> 16, most >> 8 & 255, most & 255]
     }
 
     /// What is drawn in this part: how many pixels are not background, and the box around the strongest of them.

@@ -7,12 +7,12 @@ So do not use its numbers as facts about Mac apps.
 
 Agents often trust the accessibility (AX) tree of an app.
 This Swift tool reads the tree of one Mac window, reads the text in a picture of the same window, and lists where they disagree.
-Version 2 is in work.
+Version 2 is [registered](#version-2-registered-before-its-first-run-on-apple-apps), and it has not run on Apple apps yet.
 
 ## Why version 1 failed
 
 The tool reported 212 findings in six Apple apps.
-We checked 100 of them against the pictures.
+Claude Opus checked 100 of them against the pictures.
 
 | Verdict | Findings |
 |---|---|
@@ -33,7 +33,7 @@ The 21 wrong findings have four causes:
 Activity Monitor sorted its list again between the tree read and the picture.
 The finding is true for that picture, but it says nothing about the app.
 
-The checker was Claude Opus, which looked at the pictures in `results/sheets/`.
+Claude Opus looked at the pictures in `results/sheets/`.
 No person has checked them.
 The verdicts are in `results/handcheck.csv`, and `results/verdicts.json` holds the counts.
 
@@ -72,6 +72,9 @@ Many are icon names. Some are single digits that text recognition cannot read.
 The test app plants 4 differences of each kind and has 20 normal controls.
 The tool found 12 of 12 with 0 false alarms, on the CI runner with a real window capture (`results/check.txt`).
 
+To show that the check can fail, we made the comparer ignore `differs`.
+The check then [failed with 4 misses](https://github.com/danielpuri1901/agent-text-vs-screen/actions/runs/52276549684).
+
 ![The test app window](results/testapp/testapp-window.png)
 
 ## Run it
@@ -80,11 +83,12 @@ You need macOS 14 or later and the Command Line Tools.
 
 ```sh
 swift build
-.build/debug/check                      # starts the test app and checks the tool
-.build/debug/axdiff summary results     # rebuilds results/summary.json
-.build/debug/axdiff verdicts results    # counts the verdicts of the hand check
+.build/debug/check                               # starts the test app and checks the tool
+.build/debug/axdiff verdicts results             # counts the verdicts of version 1
+.build/debug/axdiff summary results/version-2    # rebuilds the summary of version 2
 ```
 
+The code of version 1 has the git tag `version-1`. Use it to rebuild `results/summary.json`.
 The terminal needs the Accessibility permission.
 Without the Screen Recording permission, the check uses a picture that the test app draws of itself.
 `axdiff read --pid <pid> --out report.json` reads one app of your choice.
@@ -132,9 +136,9 @@ try VNImageRequestHandler(cgImage: image).perform([request])
 ## Limits
 
 - One window, one moment, one runner, English only.
-- Text recognition often misses single characters.
-- A row that is scrolled away can lie over other text. The tool then says `differs` where `tree-only` is correct.
-- The tree and the picture are not taken at the same instant.
+- Version 1 has the four causes of wrong findings above.
+- Version 2 can say `unreadable` where a person can read the text. A button that shows only an icon, but has a title in the tree, is also `unreadable`.
+- Version 2 does not report `screen-only` text of 1 or 2 characters.
 
 ## Credits
 
@@ -145,7 +149,82 @@ try VNImageRequestHandler(cgImage: image).perform([request])
 
 License: MIT.
 
+## Version 2, registered before its first run on Apple apps
+
+Registered on 28 December 2026, 12:45 UTC.
+At this time, version 2 has run only on our own test app.
+
+### The number
+
+For each app, two shares of all displayed tree texts:
+
+- (a) Text that is not scrolled away according to the tree, but is not visible in the picture (`tree-only` and `differs`).
+- (b) Text that is scrolled away (`scrolled-away`).
+
+(a) and (b) together compare with version 1 and with 10.6%.
+The 10.6% counts Android nodes, so it is still not the same quantity.
+Next to them, the result always shows how many texts were `changed while reading` and `unreadable`.
+The tool says nothing about those texts.
+A high share of them is a limit of the tool.
+
+### Failure rule
+
+Version 2 fails if one of these is true:
+
+- The tool misses any planted difference in the test app.
+- More than 10 of 100 checked findings are wrong. If there are fewer than 100, all are checked and the limit is 10%.
+
+A finding with the wrong kind counts as wrong.
+A finding that the checker cannot decide counts as wrong.
+
+### Apps
+
+Version 1 never ran on these held-out apps:
+System Information, Disk Utility, Calendar, Contacts, Reminders, Script Editor, Audio MIDI Setup, Stickies, Automator, Chess, Console, ColorSync Utility.
+
+The 8 apps of version 1 run too, but we report them apart, because we saw their errors before we wrote version 2.
+
+An app that does not open, or that shows a dialog, stays in the table as failed.
+
+The check samples only the held-out apps.
+It takes one finding of each app and kind in turn, with a fixed seed, and at most 25 from one app.
+
+### Matching rule (frozen)
+
+The rule was tuned only on the test app.
+The code is in `Sources/AXDiffCore/Compare.swift` and `Read.swift`.
+
+Reading:
+
+- The tool reads the tree, takes the picture and reads the tree again. It does this up to 5 times and keeps the try with the fewest changes.
+- An element counts only if its text, frame and scroll area are the same in both reads. The others are `changed while reading`.
+- The frame of an element is cut with the frames of all scroll areas around it. Table rows are also cut at the table header.
+- Vision reads the picture at two pixels per point or more, accurate level, `en-US`, language correction off, confidence 0.3 or more.
+
+Comparing:
+
+- Texts are compared in lower case, without accents, spaces and punctuation. "1.5" and "15" are therefore the same.
+- A text is visible if its frame shows it in one of three readings: the whole picture, or the frame enlarged 3 or 5 times.
+- A text of 6 or more characters may differ by 15%, but never in its digits. A text cut with "…" is visible if its start and its end fit.
+- A text with more than 200 characters or several lines is visible if at least 80% of the words in its frame belong to it.
+- A text is `scrolled-away` if less than half of its height or width is inside its scroll areas, and the rest was not read.
+- Other text in the frame counts only if no tree text at this place explains it. One word may differ by one letter in four.
+- That other text makes a `differs` only if three readings agree on it. Otherwise the element is `unreadable`.
+- A text of up to 3 characters is read again as five copies side by side, at three sizes. Two readings must agree for a `differs`.
+- An empty frame makes a `tree-only`. If something is drawn there that Vision cannot read, the element is `unreadable`.
+- A text that stands next to its frame, or that is partly cut and not read, is `unreadable`.
+- `screen-only` needs 3 or more unexplained characters, three readings that agree, and no such text anywhere in the tree.
+
+### Checks before the freeze
+
+- We extended the test app with every cause from version 1. The comparer of version 1 then missed 4 of 23 planted differences and gave 20 false alarms ([log](results/version-2/extended-check-on-version-1.txt)).
+- After that log we added a real table, cut labels, a date field and a long document.
+- Version 2 found 31 of 31 planted differences with 0 false alarms on the runner ([run](https://github.com/danielpuri1901/agent-text-vs-screen/actions/runs/52295372689), [log](results/version-2/check-before-freeze.txt)). In that run 4 texts changed while reading, and 4 lines were unreadable.
+- With a planted bug that ignores `differs`, the check fails with 7 misses ([log](results/version-2/planted-bug-check.txt)).
+
 ## Fixed before the runs
+
+This is the text of version 1. It did not change.
 
 ### The number
 
