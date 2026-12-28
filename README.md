@@ -34,13 +34,35 @@ The project fails if one of these is true:
 Calculator, TextEdit, Finder, System Settings, Dictionary, Font Book, Notes, Activity Monitor.
 An app that does not open stays in the table as failed.
 
-## Matching rule (first version)
+## Matching rule (frozen)
 
-We tune it only on the test app.
-We freeze it before the first Apple app run.
+This rule was tuned only on the test app.
+It was frozen before the first Apple app run.
+The code is in `Sources/AXDiffCore/Compare.swift`.
 
+Reading:
+
+- The tool reads the largest AX window of one process. It reads at most 5,000 elements, 40 levels deep.
+- Text recognition is Apple Vision, accurate level, `en-US`, language correction off, confidence 0.3 or more.
 - Normalise: Unicode NFKC, lower case, no accents, only letters, digits and decimal points.
-- A string needs at least one letter or digit.
-- A tree text is visible if the same words are in the recognised lines that lie in its frame.
-- A line lies in a frame if at least half of the line box is inside the frame.
-- Small recognition errors pass: similarity of 0.85 or more, for 6 or more characters, with the same digits.
+- A tree string needs at least one letter or digit.
+
+A displayed tree string is visible if one of these is true:
+
+- A run of recognised words in its frame spells the same string.
+- The run is at least 85% similar, the string has 6 or more characters, and the digits are the same.
+- A line ends with an ellipsis and starts like the string (4 or more characters).
+- The string is long (more than 200 characters, or more than one line) and 80% of the recognised words are in it.
+- One of these is true after a second look: the tool cuts out the frame, enlarges it up to 4 times and reads it again.
+
+A recognised line lies in a frame if at least half of the line box is inside the frame.
+
+If a string is not visible:
+
+- `differs`: the frame holds a line of 2 or more characters that no visible element has claimed.
+- `tree-only`: it does not.
+
+`screen-only`: a line of 2 or more characters that no element claimed, and whose words are not in the strings of the elements around it.
+
+The headline number is `(tree-only + differs) / displayed tree strings`.
+The report also gives the two parts separately.

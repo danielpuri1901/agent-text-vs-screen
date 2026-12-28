@@ -1,0 +1,9 @@
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+picture: real window capture
+differs: found 4 of 4
+screen-only: found 4 of 4
+tree-only: found 4 of 4
+normal controls: 20
+displayed tree texts: 28, recognised lines: 30
+descriptions not drawn: 1 of 1
+missed: 0, false alarms: 0

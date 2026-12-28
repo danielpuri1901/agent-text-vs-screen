@@ -1,0 +1,185 @@
+{
+  "app" : "testapp",
+  "description_findings" : [
+    {
+      "frame" : [
+        859,
+        60,
+        26,
+        18
+      ],
+      "kind" : "tree-only",
+      "role" : "AXUnknown",
+      "screen_text" : "",
+      "tree_text" : "Delete draft"
+    }
+  ],
+  "descriptions" : {
+    "differs" : 0,
+    "total" : 1,
+    "tree_only" : 1,
+    "visible" : 0
+  },
+  "displayed" : {
+    "differs" : 4,
+    "total" : 28,
+    "tree_only" : 4,
+    "visible" : 20
+  },
+  "error" : "",
+  "findings" : [
+    {
+      "frame" : [
+        41,
+        57,
+        198,
+        22
+      ],
+      "kind" : "tree-only",
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "tree_text" : "Vault code 4417"
+    },
+    {
+      "frame" : [
+        41,
+        97,
+        298,
+        26
+      ],
+      "kind" : "tree-only",
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "tree_text" : "Hidden promo offer"
+    },
+    {
+      "frame" : [
+        41,
+        177,
+        198,
+        22
+      ],
+      "kind" : "tree-only",
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "tree_text" : "Archived invoice row"
+    },
+    {
+      "frame" : [
+        961,
+        177,
+        298,
+        26
+      ],
+      "kind" : "tree-only",
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "tree_text" : "Offstage reminder"
+    },
+    {
+      "frame" : [
+        40,
+        418,
+        300,
+        24
+      ],
+      "kind" : "differs",
+      "role" : "AXStaticText",
+      "screen_text" : "Status: Connected",
+      "tree_text" : "Status: Offline"
+    },
+    {
+      "frame" : [
+        46,
+        464,
+        98,
+        20
+      ],
+      "kind" : "differs",
+      "role" : "AXButton",
+      "screen_text" : "Cancel",
+      "tree_text" : "Delete"
+    },
+    {
+      "frame" : [
+        40,
+        498,
+        300,
+        24
+      ],
+      "kind" : "differs",
+      "role" : "AXStaticText",
+      "screen_text" : "Price: $12",
+      "tree_text" : "Price: $10"
+    },
+    {
+      "frame" : [
+        40,
+        538,
+        300,
+        24
+      ],
+      "kind" : "differs",
+      "role" : "AXStaticText",
+      "screen_text" : "Battery 80 percent",
+      "tree_text" : "Battery 40 percent"
+    },
+    {
+      "frame" : [
+        42,
+        232,
+        116,
+        18
+      ],
+      "kind" : "screen-only",
+      "role" : "",
+      "screen_text" : "Painted headline",
+      "tree_text" : ""
+    },
+    {
+      "frame" : [
+        44,
+        274,
+        108,
+        14
+      ],
+      "kind" : "screen-only",
+      "role" : "",
+      "screen_text" : "Total due 86.40",
+      "tree_text" : ""
+    },
+    {
+      "frame" : [
+        48,
+        320,
+        140,
+        14
+      ],
+      "kind" : "screen-only",
+      "role" : "",
+      "screen_text" : "Poster winter sale",
+      "tree_text" : ""
+    },
+    {
+      "frame" : [
+        46,
+        370,
+        172,
+        20
+      ],
+      "kind" : "screen-only",
+      "role" : "",
+      "screen_text" : "Scanned receipt 5521",
+      "tree_text" : ""
+    }
+  ],
+  "image" : "testapp-window.png",
+  "nodes" : 34,
+  "ocr_lines" : 30,
+  "screen_only" : 4,
+  "status" : "ok",
+  "window" : [
+    900,
+    648
+  ]
+}
