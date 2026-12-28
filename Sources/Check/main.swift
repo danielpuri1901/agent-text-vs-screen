@@ -1,0 +1,76 @@
+// Starts the test app, runs the comparer on it and compares the findings with the manifest.
+// Exit status 1 means that a planted difference was missed.
+// usage: check [manifest.json] [output-dir]
+import AXDiffCore
+import CoreGraphics
+import Foundation
+
+let arguments = CommandLine.arguments
+let manifest = URL(fileURLWithPath: arguments.count > 1 ? arguments[1] : "manifest.json")
+let out = URL(fileURLWithPath: arguments.count > 2 ? arguments[2] : ".build/check")
+try FileManager.default.createDirectory(at: out.appendingPathComponent("apps"), withIntermediateDirectories: true)
+let items = try readJSON([Planted].self, from: manifest)
+let png = out.appendingPathComponent("apps/testapp.png").path
+
+let app = Process()
+app.executableURL = URL(fileURLWithPath: arguments[0]).deletingLastPathComponent().appendingPathComponent("testapp")
+app.arguments = [manifest.path, png]
+let pipe = Pipe()
+app.standardOutput = pipe
+try app.run()
+
+func stop(_ message: String) -> Never {
+    print(message)
+    app.terminate()
+    exit(1)
+}
+
+var output = ""
+while !output.contains("\n") {
+    let data = pipe.fileHandleForReading.availableData
+    if data.isEmpty { break }
+    output += String(decoding: data, as: UTF8.self)
+}
+let f = output.replacingOccurrences(of: "ready ", with: "").split(whereSeparator: { ",\n".contains($0) }).compactMap { Double($0) }
+guard f.count == 4 else { stop("test app did not start") }
+
+// On a machine with screen capture permission (the CI runner) use a real window picture.
+let real = CGPreflightScreenCaptureAccess()
+var report: Report
+do {
+    report = try diff(app: "testapp", pid: app.processIdentifier,
+                      image: real ? out.appendingPathComponent("apps/testapp-window.png").path : png,
+                      frame: real ? nil : CGRect(x: f[0], y: f[1], width: f[2], height: f[3]))
+} catch {
+    stop("error: \(error)")
+}
+app.terminate()
+app.waitUntilExit()
+try writeJSON(report, to: out.appendingPathComponent("apps/testapp.json"))
+
+var left = report.findings
+var found: [String: Int] = [:], planted: [String: Int] = [:]
+var missed: [Planted] = []
+for item in items where item.kind != "match" {
+    planted[item.kind, default: 0] += 1
+    let hit = left.firstIndex {
+        $0.kind == item.kind
+            && (item.tree.isEmpty || compact($0.tree_text) == compact(item.tree))
+            && (item.screen.isEmpty || compact($0.screen_text).contains(compact(item.screen)))
+    }
+    if let hit {
+        left.remove(at: hit)
+        found[item.kind, default: 0] += 1
+    } else {
+        missed.append(item)
+    }
+}
+print("picture: \(real ? "real window capture" : "the test app's own drawing")")
+for kind in planted.keys.sorted() { print("\(kind): found \(found[kind] ?? 0) of \(planted[kind]!)") }
+print("normal controls: \(items.filter { $0.kind == "match" }.count)")
+print("displayed tree texts: \(report.displayed.total), recognised lines: \(report.ocr_lines)")
+for item in missed { print("MISSED \(item.kind) \(item.how): tree \"\(item.tree)\" screen \"\(item.screen)\"") }
+for x in left { print("FALSE ALARM \(x.kind) \(x.role): tree \"\(x.tree_text)\" screen \"\(x.screen_text)\"") }
+print("descriptions not drawn: \(report.descriptions.tree_only) of \(report.descriptions.total)")
+print("missed: \(missed.count), false alarms: \(left.count)")
+exit(missed.isEmpty ? 0 : 1)
