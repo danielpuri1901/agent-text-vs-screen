@@ -126,7 +126,6 @@ public func compare(app: String, nodes: [Node], lines: [Line], window: CGRect, f
             screen = crop(visibleArea).map(\.text).filter { compact($0).count >= 2 }
         }
         claimed.formUnion(free)
-        if !screen.isEmpty { report.displayed.visible += 1; continue }  // PLANTED BUG: ignore `differs`
         let kind = screen.isEmpty ? "tree-only" : "differs"
         if screen.isEmpty { report.displayed.tree_only += 1 } else { report.displayed.differs += 1 }
         report.findings.append(finding(kind, node.role, text, screen.joined(separator: " "), node.frame))
