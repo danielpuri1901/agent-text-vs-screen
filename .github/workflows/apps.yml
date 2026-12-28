@@ -1,5 +1,7 @@
 name: apps
 on: workflow_dispatch
+concurrency:
+  group: apps
 jobs:
   apps:
     runs-on: macos-15
@@ -7,6 +9,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: swift build
+      - name: planted check (the app run stops if it fails)
+        shell: bash
+        run: |
+          mkdir -p results
+          { sw_vers; uname -m; swift --version; } > results/machine.txt
+          .build/debug/check manifest.json check-result 2>&1 | tee results/check.txt
       - run: .build/debug/axdiff apps results
       - run: .build/debug/axdiff summary results && .build/debug/axdiff handcheck results
       - if: always()
