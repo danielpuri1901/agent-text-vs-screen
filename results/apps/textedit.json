@@ -1,0 +1,77 @@
+{
+  "app" : "TextEdit",
+  "description_findings" : [
+    {
+      "frame" : [
+        46,
+        6,
+        16,
+        16
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "this button also has an action to zoom the window"
+    },
+    {
+      "frame" : [
+        376,
+        4,
+        12,
+        18
+      ],
+      "kind" : "tree-only",
+      "role" : "AXMenuButton",
+      "screen_text" : "",
+      "tree_text" : "document actions"
+    }
+  ],
+  "descriptions" : {
+    "differs" : 0,
+    "total" : 2,
+    "tree_only" : 2,
+    "visible" : 0
+  },
+  "displayed" : {
+    "differs" : 0,
+    "total" : 2,
+    "tree_only" : 0,
+    "visible" : 2
+  },
+  "error" : "",
+  "findings" : [
+    {
+      "frame" : [
+        2,
+        44,
+        166,
+        8
+      ],
+      "kind" : "screen-only",
+      "role" : "",
+      "screen_text" : "The qarden opens at nine.",
+      "tree_text" : ""
+    },
+    {
+      "frame" : [
+        302,
+        12,
+        86,
+        6
+      ],
+      "kind" : "screen-only",
+      "role" : "",
+      "screen_text" : "sa mole.txrv",
+      "tree_text" : ""
+    }
+  ],
+  "image" : "textedit.png",
+  "nodes" : 12,
+  "ocr_lines" : 4,
+  "screen_only" : 2,
+  "status" : "ok",
+  "window" : [
+    661,
+    433
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "app" : "Dictionary",
+  "description_findings" : [
+    {
+      "frame" : [
+        85,
+        6,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Back"
+    },
+    {
+      "frame" : [
+        85,
+        6,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Show the previous result"
+    },
+    {
+      "frame" : [
+        125,
+        6,
+        39,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Forward"
+    },
+    {
+      "frame" : [
+        125,
+        6,
+        39,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Show the next result"
+    },
+    {
+      "frame" : [
+        333,
+        6,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Smaller Text"
+    },
+    {
+      "frame" : [
+        333,
+        6,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Decrease font size"
+    },
+    {
+      "frame" : [
+        373,
+        6,
+        39,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Bigger Text"
+    },
+    {
+      "frame" : [
+        373,
+        6,
+        39,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Increase font size"
+    },
+    {
+      "frame" : [
+        424,
+        16,
+        25,
+        22
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Search"
+    },
+    {
+      "frame" : [
+        58,
+        18,
+        16,
+        16
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "this button also has an action to zoom the window"
+    }
+  ],
+  "descriptions" : {
+    "differs" : 0,
+    "total" : 10,
+    "tree_only" : 10,
+    "visible" : 0
+  },
+  "displayed" : {
+    "differs" : 0,
+    "total" : 8,
+    "tree_only" : 1,
+    "visible" : 7
+  },
+  "error" : "",
+  "findings" : [
+    {
+      "frame" : [
+        7,
+        57,
+        31,
+        18
+      ],
+      "kind" : "tree-only",
+      "role" : "AXRadioButton",
+      "screen_text" : "",
+      "tree_text" : "All"
+    },
+    {
+      "frame" : [
+        424,
+        18,
+        70,
+        20
+      ],
+      "kind" : "screen-only",
+      "role" : "",
+      "screen_text" : "Q |Search",
+      "tree_text" : ""
+    },
+    {
+      "frame" : [
+        16,
+        60,
+        166,
+        12
+      ],
+      "kind" : "screen-only",
+      "role" : "",
+      "screen_text" : "AllDictionary Thesaurus",
+      "tree_text" : ""
+    }
+  ],
+  "image" : "dictionary.png",
+  "nodes" : 34,
+  "ocr_lines" : 7,
+  "screen_only" : 2,
+  "status" : "ok",
+  "window" : [
+    690,
+    624
+  ]
+}

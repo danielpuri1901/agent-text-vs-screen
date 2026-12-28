@@ -1,0 +1,101 @@
+id,app,kind,tree_text,screen_text,verdict,note
+1,Activity Monitor,differs,0.4,0.1,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+2,Activity Monitor,screen-only,,Memory Energy,wrong,Memory and Energy are in the tree as two buttons. Recognition joined them into one line.
+3,Activity Monitor,tree-only,0.16,,right,Scrolled out of view.
+4,Calculator,tree-only,‎0,,wrong,The picture shows 0. Recognition missed the single character.
+5,Dictionary,screen-only,,AllDictionary Thesaurus,wrong,"All, Dictionary and Thesaurus are in the tree as three buttons. Recognition joined them into one line."
+6,Dictionary,tree-only,All,,wrong,The picture shows All. Recognition joined it with the next word.
+7,Notes,screen-only,,and text stvles.I,wrong,"The picture shows ""and text styles."" The reported text is a recognition error."
+8,System Settings,differs,1,Software Update Available,wrong,The picture shows 1 in the red badge at this place. Recognition missed the single character.
+9,System Settings,screen-only,,Q Search|,unclear,"The picture shows the placeholder Search and a magnifier icon, read as Q. The report does not store whether the tree has the placeholder."
+10,System Settings,tree-only,Focus,,right,Scrolled out of view.
+11,TextEdit,screen-only,,The qarden opens at nine.,wrong,"The picture shows ""The garden opens at nine."", which is in the opened file. The reported text is a recognition error."
+12,Activity Monitor,differs, newsd,replayd,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+13,Activity Monitor,screen-only,,Q Search,unclear,"The picture shows the placeholder Search and a magnifier icon, read as Q. The report does not store whether the tree has the placeholder."
+14,Activity Monitor,tree-only,443,,right,Scrolled out of view.
+15,Dictionary,screen-only,,Q |Search,unclear,"The picture shows the placeholder Search and a magnifier icon, read as Q. The report does not store whether the tree has the placeholder."
+16,System Settings,tree-only,Mouse,,right,Scrolled out of view.
+17,TextEdit,screen-only,,sa mole.txrv,wrong,The picture shows the window title sample.txt. The reported text is a recognition error.
+18,Activity Monitor,differs,84.3,79.1,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+19,Activity Monitor,tree-only,515,,right,Scrolled out of view.
+20,System Settings,tree-only,Notifications,,right,Scrolled out of view.
+21,Activity Monitor,differs, Runner.Worker,networkserviceproxy,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+22,Activity Monitor,tree-only,5,,right,Scrolled out of view.
+23,System Settings,tree-only,Printers & Scanners,,right,Scrolled out of view.
+24,Activity Monitor,differs,0.4,0.1,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+25,Activity Monitor,tree-only,4,,right,Scrolled out of view.
+26,System Settings,tree-only,Lock Screen,,right,Scrolled out of view.
+27,Activity Monitor,differs,0.3,0.1,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+28,Activity Monitor,tree-only,0,,right,Scrolled out of view.
+29,System Settings,tree-only,Wallpaper,,right,Cut off at the window edge. Only the tops of the letters are visible.
+30,Activity Monitor,differs,1250,544,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+31,Activity Monitor,tree-only,5,,wrong,"Wrong kind: the picture shows 4 at this place, so it should be differs. Recognition missed the single digit."
+32,System Settings,tree-only,Privacy & Security,,right,Scrolled out of view.
+33,Activity Monitor,differs,1.21,04.070,wrong,"Wrong kind: this table row is scrolled out of view, so it should be tree-only. The reported text belongs to the panel below the table."
+34,Activity Monitor,tree-only,0.00,,right,Scrolled out of view.
+35,System Settings,tree-only,Internet Accounts,,right,Scrolled out of view.
+36,Activity Monitor,differs,1.59,0.26,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+37,Activity Monitor,tree-only,0.2,,right,Scrolled out of view.
+38,System Settings,tree-only,Game Center,,right,Scrolled out of view.
+39,Activity Monitor,differs, UsageTrackingAgent,Sys,wrong,"Wrong kind: this table row is scrolled out of view, so it should be tree-only. The reported text belongs to the panel below the table."
+40,Activity Monitor,tree-only,0,,wrong,"Wrong kind: the picture shows 7 at this place, so it should be differs. Recognition missed the single digit."
+41,System Settings,tree-only,Users & Groups,,right,Scrolled out of view.
+42,Activity Monitor,differs,566,455,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+43,Activity Monitor,tree-only,0.2,,right,Scrolled out of view.
+44,System Settings,tree-only,Sound,,right,Scrolled out of view.
+45,Activity Monitor,differs,1.3,2.7,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+46,Activity Monitor,tree-only,0,,wrong,"Wrong kind: the picture shows 1 at this place, so it should be differs. Recognition missed the single digit."
+47,System Settings,tree-only,Keyboard,,right,Scrolled out of view.
+48,Activity Monitor,differs,0.00,0.14,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+49,Activity Monitor,tree-only,0.13,,right,Scrolled out of view.
+50,System Settings,tree-only,Login Password,,right,Scrolled out of view.
+51,Activity Monitor,differs,0.6,0.2,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+52,Activity Monitor,tree-only,0,,wrong,"Wrong kind: the picture shows 1 at this place, so it should be differs. Recognition missed the single digit."
+53,System Settings,tree-only,Screen Time,,right,Scrolled out of view.
+54,Activity Monitor,differs,0.8,0.5,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+55,Activity Monitor,tree-only,881,,right,Scrolled out of view.
+56,System Settings,tree-only,iCloud,,right,Scrolled out of view.
+57,Activity Monitor,differs,1.5,5.9,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+58,Activity Monitor,tree-only,7,,wrong,"Wrong kind: the picture shows 5 at this place, so it should be differs. Recognition missed the single digit."
+59,System Settings,tree-only,Wallet & Apple Pay,,right,Scrolled out of view.
+60,Activity Monitor,differs, Activity Monitor,parsec-fbf,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+61,Activity Monitor,tree-only,0.66,,right,Scrolled out of view.
+62,Activity Monitor,differs,2.41,0.91,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+63,Activity Monitor,tree-only,402,,right,Scrolled out of view.
+64,Activity Monitor,differs,0.4,0.2,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+65,Activity Monitor,tree-only,4,,right,Scrolled out of view.
+66,Activity Monitor,differs,393,2211,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+67,Activity Monitor,tree-only,runner,,right,Scrolled out of view.
+68,Activity Monitor,differs,11.06,15.01,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+69,Activity Monitor,tree-only, nsurlsessiond,,right,Scrolled out of view.
+70,Activity Monitor,differs, colorsync.useragent,Runner. Listener,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+71,Activity Monitor,tree-only,0.0,,right,Scrolled out of view.
+72,Activity Monitor,differs, Dock,Runner.Worker,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+73,Activity Monitor,tree-only,4,,wrong,"Wrong kind: the picture shows 2 at this place, so it should be differs. Recognition missed the single digit."
+74,Activity Monitor,differs,2.72,1.40,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+75,Activity Monitor,tree-only,runner,,right,Scrolled out of view.
+76,Activity Monitor,differs,544,3699,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+77,Activity Monitor,tree-only, transparencyd,,right,Scrolled out of view.
+78,Activity Monitor,differs,8.23,4.51,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+79,Activity Monitor,tree-only,17,,wrong,"Wrong kind: the picture shows 6 at this place, so it should be differs. Recognition missed the single digit."
+80,Activity Monitor,differs,442,420,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+81,Activity Monitor,tree-only,19.63,,right,Scrolled out of view.
+82,Activity Monitor,differs,1.84,3.74,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+83,Activity Monitor,tree-only,0.0,,right,Scrolled out of view.
+84,Activity Monitor,differs,1.16,0.80,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+85,Activity Monitor,tree-only, axdiff,,right,Scrolled out of view.
+86,Activity Monitor,differs,4,CPU,wrong,"Wrong kind: this table row is scrolled out of view, so it should be tree-only. The reported text belongs to the panel below the table."
+87,Activity Monitor,tree-only,0,,wrong,"Wrong kind: the picture shows 2 at this place, so it should be differs. Recognition missed the single digit."
+88,Activity Monitor,differs,2540,440,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+89,Activity Monitor,tree-only,5,,wrong,"Wrong kind: the picture shows 6 at this place, so it should be differs. Recognition missed the single digit."
+90,Activity Monitor,differs,1.39,4.40,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+91,Activity Monitor,tree-only,0,,right,Scrolled out of view.
+92,Activity Monitor,differs,1276,558,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+93,Activity Monitor,tree-only,runner,,right,Scrolled out of view.
+94,Activity Monitor,differs,404,1276,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+95,Activity Monitor,tree-only,3,,wrong,"Wrong kind: the picture shows 7 at this place, so it should be differs. Recognition missed the single digit."
+96,Activity Monitor,differs,0.00,0.08,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+97,Activity Monitor,tree-only,0.00,,right,Scrolled out of view.
+98,Activity Monitor,differs,394,481,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."
+99,Activity Monitor,tree-only, diagnostics_agent,,right,Scrolled out of view.
+100,Activity Monitor,differs,0,15,right,"True for this picture, but the list was sorted again between the tree read and the picture. The delay of the tool causes it."

@@ -1,0 +1,15 @@
+{
+  "checked" : 100,
+  "right_but_caused_by_delay" : 34,
+  "verdicts" : {
+    "right" : 76,
+    "unclear" : 3,
+    "wrong" : 21
+  },
+  "wrong_by_cause" : {
+    "misread words" : 3,
+    "neighbours joined" : 3,
+    "scrolled row over another panel" : 3,
+    "single character not read" : 12
+  }
+}

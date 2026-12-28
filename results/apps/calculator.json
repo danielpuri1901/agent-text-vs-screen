@@ -1,0 +1,317 @@
+{
+  "app" : "Calculator",
+  "description_findings" : [
+    {
+      "frame" : [
+        10,
+        70,
+        178,
+        42
+      ],
+      "kind" : "tree-only",
+      "role" : "AXScrollArea",
+      "screen_text" : "",
+      "tree_text" : "Input"
+    },
+    {
+      "frame" : [
+        10,
+        117,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "All Clear"
+    },
+    {
+      "frame" : [
+        56,
+        117,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Change Sign"
+    },
+    {
+      "frame" : [
+        56,
+        117,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Change sign of a value"
+    },
+    {
+      "frame" : [
+        102,
+        117,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Percent"
+    },
+    {
+      "frame" : [
+        148,
+        117,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Divide"
+    },
+    {
+      "frame" : [
+        10,
+        163,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "7"
+    },
+    {
+      "frame" : [
+        102,
+        163,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "9"
+    },
+    {
+      "frame" : [
+        148,
+        163,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Multiply"
+    },
+    {
+      "frame" : [
+        10,
+        209,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "4"
+    },
+    {
+      "frame" : [
+        56,
+        209,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "5"
+    },
+    {
+      "frame" : [
+        102,
+        209,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "6"
+    },
+    {
+      "frame" : [
+        148,
+        209,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Subtract"
+    },
+    {
+      "frame" : [
+        10,
+        255,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "1"
+    },
+    {
+      "frame" : [
+        56,
+        255,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "2"
+    },
+    {
+      "frame" : [
+        102,
+        255,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "3"
+    },
+    {
+      "frame" : [
+        148,
+        255,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Add"
+    },
+    {
+      "frame" : [
+        56,
+        301,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "0"
+    },
+    {
+      "frame" : [
+        102,
+        301,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Point"
+    },
+    {
+      "frame" : [
+        148,
+        301,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "Equals"
+    },
+    {
+      "frame" : [
+        10,
+        301,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXGroup",
+      "screen_text" : "",
+      "tree_text" : "Change Mode"
+    },
+    {
+      "frame" : [
+        10,
+        301,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXMenuButton",
+      "screen_text" : "",
+      "tree_text" : "calculator.fill"
+    },
+    {
+      "frame" : [
+        10,
+        301,
+        40,
+        40
+      ],
+      "kind" : "tree-only",
+      "role" : "AXMenuButton",
+      "screen_text" : "",
+      "tree_text" : "Change Calculator mode"
+    }
+  ],
+  "descriptions" : {
+    "differs" : 0,
+    "total" : 24,
+    "tree_only" : 23,
+    "visible" : 1
+  },
+  "displayed" : {
+    "differs" : 0,
+    "total" : 1,
+    "tree_only" : 1,
+    "visible" : 0
+  },
+  "error" : "",
+  "findings" : [
+    {
+      "frame" : [
+        169,
+        73,
+        19,
+        36
+      ],
+      "kind" : "tree-only",
+      "role" : "AXStaticText",
+      "screen_text" : "",
+      "tree_text" : "‎0"
+    }
+  ],
+  "image" : "calculator.png",
+  "nodes" : 35,
+  "ocr_lines" : 5,
+  "screen_only" : 0,
+  "status" : "ok",
+  "window" : [
+    198,
+    350
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "app" : "Notes",
+  "description_findings" : [
+    {
+      "frame" : [
+        46,
+        6,
+        16,
+        16
+      ],
+      "kind" : "tree-only",
+      "role" : "AXButton",
+      "screen_text" : "",
+      "tree_text" : "this button also has an action to zoom the window"
+    }
+  ],
+  "descriptions" : {
+    "differs" : 0,
+    "total" : 1,
+    "tree_only" : 1,
+    "visible" : 0
+  },
+  "displayed" : {
+    "differs" : 0,
+    "total" : 9,
+    "tree_only" : 0,
+    "visible" : 9
+  },
+  "error" : "",
+  "findings" : [
+    {
+      "frame" : [
+        388,
+        452,
+        95,
+        11
+      ],
+      "kind" : "screen-only",
+      "role" : "",
+      "screen_text" : "and text stvles.I",
+      "tree_text" : ""
+    }
+  ],
+  "image" : "notes.png",
+  "nodes" : 15,
+  "ocr_lines" : 11,
+  "screen_only" : 1,
+  "status" : "ok",
+  "window" : [
+    1000,
+    656
+  ]
+}

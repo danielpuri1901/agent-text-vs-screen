@@ -1,0 +1,31 @@
+{
+  "app" : "Font Book",
+  "description_findings" : [
+
+  ],
+  "descriptions" : {
+    "differs" : 0,
+    "total" : 0,
+    "tree_only" : 0,
+    "visible" : 0
+  },
+  "displayed" : {
+    "differs" : 0,
+    "total" : 0,
+    "tree_only" : 0,
+    "visible" : 0
+  },
+  "error" : "Process 3309 has no accessibility window.",
+  "findings" : [
+
+  ],
+  "image" : "",
+  "nodes" : 0,
+  "ocr_lines" : 0,
+  "screen_only" : 0,
+  "status" : "failed",
+  "window" : [
+    0,
+    0
+  ]
+}

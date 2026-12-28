@@ -1,0 +1,54 @@
+{
+  "app" : "Finder",
+  "description_findings" : [
+    {
+      "frame" : [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "kind" : "tree-only",
+      "role" : "AXScrollArea",
+      "screen_text" : "",
+      "tree_text" : "desktop"
+    },
+    {
+      "frame" : [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "kind" : "tree-only",
+      "role" : "AXGroup",
+      "screen_text" : "",
+      "tree_text" : "desktop"
+    }
+  ],
+  "descriptions" : {
+    "differs" : 0,
+    "total" : 2,
+    "tree_only" : 2,
+    "visible" : 0
+  },
+  "displayed" : {
+    "differs" : 0,
+    "total" : 0,
+    "tree_only" : 0,
+    "visible" : 0
+  },
+  "error" : "",
+  "findings" : [
+
+  ],
+  "image" : "finder.png",
+  "nodes" : 2,
+  "ocr_lines" : 0,
+  "screen_only" : 0,
+  "status" : "ok",
+  "window" : [
+    1920,
+    1080
+  ]
+}

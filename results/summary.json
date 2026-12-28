@@ -1,0 +1,132 @@
+{
+  "apps" : [
+    {
+      "app" : "Activity Monitor",
+      "descriptions_not_visible" : 17,
+      "descriptions_not_visible_percent" : 85,
+      "descriptions_total" : 20,
+      "differs" : 82,
+      "displayed_total" : 263,
+      "displayed_visible" : 78,
+      "not_visible_percent" : 70.3,
+      "screen_only" : 2,
+      "status" : "ok",
+      "tree_only" : 103
+    },
+    {
+      "app" : "Calculator",
+      "descriptions_not_visible" : 23,
+      "descriptions_not_visible_percent" : 95.8,
+      "descriptions_total" : 24,
+      "differs" : 0,
+      "displayed_total" : 1,
+      "displayed_visible" : 0,
+      "not_visible_percent" : 100,
+      "screen_only" : 0,
+      "status" : "ok",
+      "tree_only" : 1
+    },
+    {
+      "app" : "Dictionary",
+      "descriptions_not_visible" : 10,
+      "descriptions_not_visible_percent" : 100,
+      "descriptions_total" : 10,
+      "differs" : 0,
+      "displayed_total" : 8,
+      "displayed_visible" : 7,
+      "not_visible_percent" : 12.5,
+      "screen_only" : 2,
+      "status" : "ok",
+      "tree_only" : 1
+    },
+    {
+      "app" : "Finder",
+      "descriptions_not_visible" : 2,
+      "descriptions_not_visible_percent" : 100,
+      "descriptions_total" : 2,
+      "differs" : 0,
+      "displayed_total" : 0,
+      "displayed_visible" : 0,
+      "screen_only" : 0,
+      "status" : "ok",
+      "tree_only" : 0
+    },
+    {
+      "app" : "Font Book",
+      "descriptions_not_visible" : 0,
+      "descriptions_total" : 0,
+      "differs" : 0,
+      "displayed_total" : 0,
+      "displayed_visible" : 0,
+      "screen_only" : 0,
+      "status" : "failed",
+      "tree_only" : 0
+    },
+    {
+      "app" : "Notes",
+      "descriptions_not_visible" : 1,
+      "descriptions_not_visible_percent" : 100,
+      "descriptions_total" : 1,
+      "differs" : 0,
+      "displayed_total" : 9,
+      "displayed_visible" : 9,
+      "not_visible_percent" : 0,
+      "screen_only" : 1,
+      "status" : "ok",
+      "tree_only" : 0
+    },
+    {
+      "app" : "System Settings",
+      "descriptions_not_visible" : 12,
+      "descriptions_not_visible_percent" : 60,
+      "descriptions_total" : 20,
+      "differs" : 1,
+      "displayed_total" : 33,
+      "displayed_visible" : 16,
+      "not_visible_percent" : 51.5,
+      "screen_only" : 1,
+      "status" : "ok",
+      "tree_only" : 16
+    },
+    {
+      "app" : "TextEdit",
+      "descriptions_not_visible" : 2,
+      "descriptions_not_visible_percent" : 100,
+      "descriptions_total" : 2,
+      "differs" : 0,
+      "displayed_total" : 2,
+      "displayed_visible" : 2,
+      "not_visible_percent" : 0,
+      "screen_only" : 2,
+      "status" : "ok",
+      "tree_only" : 0
+    }
+  ],
+  "baseline_percent_android_nodes_clay" : 10.6,
+  "pooled" : {
+    "app" : "all apps",
+    "descriptions_not_visible" : 67,
+    "descriptions_not_visible_percent" : 84.8,
+    "descriptions_total" : 79,
+    "differs" : 83,
+    "displayed_total" : 316,
+    "displayed_visible" : 112,
+    "not_visible_percent" : 64.6,
+    "screen_only" : 8,
+    "status" : "ok",
+    "tree_only" : 121
+  },
+  "pooled_without_activity_monitor" : {
+    "app" : "all apps but Activity Monitor",
+    "descriptions_not_visible" : 50,
+    "descriptions_not_visible_percent" : 84.7,
+    "descriptions_total" : 59,
+    "differs" : 1,
+    "displayed_total" : 53,
+    "displayed_visible" : 34,
+    "not_visible_percent" : 35.8,
+    "screen_only" : 6,
+    "status" : "ok",
+    "tree_only" : 18
+  }
+}
