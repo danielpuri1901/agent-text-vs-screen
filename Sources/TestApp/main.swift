@@ -59,6 +59,28 @@ final class Live: NSView {
     }
 }
 
+/// A real table with a header. It is scrolled down, so some rows lie under the header and some below the table.
+final class Files: NSObject, NSTableViewDataSource, NSTableViewDelegate {
+    let names = ["Quarter report", "Holiday plan", "Rental contract", "Music lesson", "Garden photos", "Tax letter", "Train tickets", "Recipe book"]
+    let scroll = NSScrollView()
+    let view = NSTableView()
+    override init() {
+        super.init()
+        for (id, width) in [("Name", 120.0), ("Copies", 60)] {
+            let column = NSTableColumn(identifier: .init(id))
+            (column.title, column.width) = (id, width)
+            view.addTableColumn(column)
+        }
+        (view.dataSource, view.delegate, view.style, view.rowHeight) = (self, self, .plain, 18)
+        (scroll.documentView, scroll.hasVerticalScroller) = (view, true)
+    }
+    func numberOfRows(in _: NSTableView) -> Int { names.count }
+    func tableView(_: NSTableView, viewFor column: NSTableColumn?, row: Int) -> NSView? {
+        NSTextField(labelWithString: column?.title == "Name" ? names[row] : "\(row + 1)")
+    }
+}
+let files = Files()
+
 func place(_ item: Planted, in root: NSView) {
     func add(_ view: NSView, _ width: Double = 300, _ height: Double = 24) {
         view.frame = NSRect(x: item.x, y: item.y, width: width, height: height)
@@ -169,7 +191,7 @@ func place(_ item: Planted, in root: NSView) {
         let view = label(item.screen)
         view.font = NSFont(name: "Georgia-Italic", size: 7)
         view.textColor = .lightGray
-        add(view, 210, 11)
+        add(view, 160, 11)
     case "small drawn", "small stale":
         let view = Drawn()
         (view.text, view.size, view.ink) = (item.screen, 9, .gray)
@@ -184,6 +206,28 @@ func place(_ item: Planted, in root: NSView) {
         view.string = item.screen
         view.isRichText = false
         add(view, 160, 60)
+    case "table":
+        add(files.scroll, 210, 100)
+        files.view.selectRowIndexes([4], byExtendingSelection: false)
+        // The first visible row is the fifth, right below the header.
+        DispatchQueue.main.async { files.view.scroll(NSPoint(x: 0, y: files.view.rect(ofRow: 4).minY - files.scroll.contentView.contentInsets.top)) }
+    case "table row": break  // a row of the table above
+    case "cut end", "cut middle":
+        let view = label(item.tree)
+        view.lineBreakMode = item.how == "cut end" ? .byTruncatingTail : .byTruncatingMiddle
+        add(view, 130, 18)
+    case "disabled":
+        let button = NSButton(title: item.screen, target: nil, action: nil)
+        button.isEnabled = false
+        add(button, 110, 30)
+    case "date":
+        let picker = NSDatePicker()
+        picker.dateValue = Date(timeIntervalSince1970: 1_700_000_000)
+        add(picker, 190, 26)
+    case "long document":
+        let scroll = NSTextView.scrollableTextView()
+        (scroll.documentView as! NSTextView).string = item.tree
+        add(scroll, 200, 60)
     default: fatalError("unknown how: \(item.how)")
     }
 }

@@ -77,8 +77,10 @@ print("picture: \(real ? "real window capture" : "the test app's own drawing")")
 for kind in planted.keys.sorted() { print("\(kind): found \(found[kind] ?? 0) of \(planted[kind]!)") }
 print("normal controls: \(items.filter { $0.kind == "match" }.count)")
 print("displayed tree texts: \(report.displayed.total), recognised lines: \(report.ocr_lines)")
+print("changed while reading: \(report.displayed.changed), unreadable: \(report.displayed.unreadable) texts and \(report.unreadable_lines) lines, attempt used: \(report.attempt)")
 for item in missed { print("MISSED \(item.kind) \(item.how): tree \"\(item.tree)\" screen \"\(item.screen)\"") }
 for x in left { print("FALSE ALARM \(x.kind) \(x.role): tree \"\(x.tree_text)\" screen \"\(x.screen_text)\"") }
+for x in report.unreadable { print("unreadable \(x.role): tree \"\(x.tree_text)\" screen \"\(x.screen_text)\"") }
 print("descriptions not drawn: \(report.descriptions.tree_only) of \(report.descriptions.total)")
 print("missed: \(missed.count), false alarms: \(left.count)")
 exit(missed.isEmpty ? 0 : 1)

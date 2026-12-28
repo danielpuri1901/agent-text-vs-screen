@@ -1,28 +1,35 @@
 import CoreGraphics
 import Foundation
 
-// The matching rule. Thresholds were tuned on the test app only.
+// The matching rule of version 2. It was tuned on the test app only. README.md describes it.
 let minInside = 0.5        // share of a line box that must lie in the element frame
-let minSimilarity = 0.85   // tolerance for recognition errors
-let minFuzzyLength = 6     // shorter strings must be equal
+let minSimilarity = 0.85   // tolerance for recognition errors in a whole text
+let minFuzzyLength = 6     // shorter texts must be equal
+let maxTiled = 3           // texts up to this length are read again as a row of five copies
 
-/// Lower case, no accents, only letters, digits and decimal points, split into words.
+/// Lower case, no accents, only letters and digits, split into words. "1,595" and "0.4" stay one word.
 public func words(_ text: String) -> [String] {
     let folded = Array(text.precomposedStringWithCompatibilityMapping
         .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US")))
     var out = ""
     for (i, c) in folded.enumerated() {
-        let decimal = (c == "." || c == ",") && i > 0 && i + 1 < folded.count && folded[i - 1].isNumber && folded[i + 1].isNumber
-        out.append(c.isLetter || c.isNumber || decimal ? c : " ")
+        let inNumber = (c == "." || c == ",") && i > 0 && i + 1 < folded.count && folded[i - 1].isNumber && folded[i + 1].isNumber
+        if !inNumber { out.append(c.isLetter || c.isNumber ? c : " ") }
     }
     return out.split(separator: " ").map(String.init)
 }
 
 public func compact(_ text: String) -> String { words(text).joined() }
 
-func similarity(_ a: String, _ b: String) -> Double {
+/// Letters and digits that look alike become equal. Used only for very short texts.
+func shape(_ text: String) -> String {
+    let alike: [Character: Character] = ["o": "0", "l": "1", "i": "1", "|": "1", "s": "5", "b": "8", "z": "2", "q": "9", "g": "9"]
+    return String(compact(text.replacingOccurrences(of: "|", with: "1")).map { alike[$0] ?? $0 })
+}
+
+func edits(_ a: String, _ b: String) -> Int {
     let x = Array(a), y = Array(b)
-    if x.isEmpty || y.isEmpty { return x.count == y.count ? 1 : 0 }
+    if x.isEmpty || y.isEmpty { return max(x.count, y.count) }
     var row = Array(0...y.count)
     for i in 1...x.count {
         var diagonal = row[0]
@@ -33,23 +40,31 @@ func similarity(_ a: String, _ b: String) -> Double {
             row[j] = next
         }
     }
-    return 1 - Double(row[y.count]) / Double(max(x.count, y.count))
+    return row[y.count]
 }
+
+func digits(_ text: String) -> String { text.filter(\.isNumber) }
 
 /// Equal, or close enough to be a recognition error. Different digits are never close enough.
 func same(_ tree: String, _ screen: String) -> Bool {
     if tree == screen { return true }
-    let shorter = Double(min(tree.count, screen.count)), longer = Double(max(tree.count, screen.count))
-    return tree.count >= minFuzzyLength && shorter >= longer * minSimilarity
-        && tree.filter(\.isNumber) == screen.filter(\.isNumber)
-        && similarity(tree, screen) >= minSimilarity
+    let longer = max(tree.count, screen.count)
+    return tree.count >= minFuzzyLength && digits(tree) == digits(screen)
+        && Double(edits(tree, screen)) <= (1 - minSimilarity) * Double(longer)
 }
 
-/// A line that the app cut off with "…" and that starts like the tree text.
+/// The same test for one word. Three letters may have one error, longer words one error in four letters.
+func sameWord(_ a: String, _ b: String) -> Bool {
+    if a == b || (max(a.count, b.count) <= 2 && shape(a) == shape(b)) { return true }
+    let longer = max(a.count, b.count)
+    return min(a.count, b.count) >= 3 && digits(a) == digits(b) && edits(a, b) <= max(1, longer / 4)
+}
+
+/// A line that the app cut with "…" and that starts and ends like the tree text.
 func truncated(_ tree: String, _ line: String) -> Bool {
     guard let cut = line.range(of: "…") ?? line.range(of: "...") else { return false }
-    let head = compact(String(line[..<cut.lowerBound]))
-    return head.count >= 4 && tree.hasPrefix(head)
+    let head = compact(String(line[..<cut.lowerBound])), tail = compact(String(line[cut.upperBound...]))
+    return head.count + tail.count >= 4 && tree.hasPrefix(head) && tree.hasSuffix(tail)
 }
 
 /// Is the tree text in these recognised lines?
@@ -61,17 +76,49 @@ func shows(_ text: String, _ lines: [Line]) -> Bool {
         var run = ""
         for word in screen[start...] {
             run += word
-            if same(tree, run) { return true }
+            if same(tree, run) || (tree.count <= 2 && shape(text) == shape(run)) { return true }
             if run.count > tree.count * 2 { break }
         }
     }
     if lines.contains(where: { truncated(tree, $0.text) }) { return true }
-    // A long document that is partly scrolled away counts as visible.
-    if text.count > 200 || text.contains("\n"), screen.count >= 3 {
-        let known = Set(words(text))
-        return Double(screen.filter(known.contains).count) >= 0.8 * Double(screen.count)
+    // Of a long text, only a part may be in view. It is enough that the words in view belong to it.
+    return (text.count > 200 || text.contains("\n")) && screen.count >= 3
+        && Double(leftover(screen.joined(separator: " "), [text]).count) <= 0.2 * Double(screen.count)
+}
+
+/// The words of a line that none of these tree texts explains.
+func leftover(_ line: String, _ texts: [String]) -> [String] {
+    if texts.contains(where: { same(compact($0), compact(line)) || truncated(compact($0), line) }) { return [] }
+    let known = Set(texts.flatMap(words)).sorted { $0.count > $1.count }
+    return words(line).filter { word in
+        if known.contains(where: { sameWord($0, word) }) { return false }
+        // Recognition can join neighbours: "AllDictionary" is explained by "All" and "Dictionary".
+        var rest = word
+        for part in known where part.count >= 2 { rest = rest.replacingOccurrences(of: part, with: "") }
+        return rest.count > 1
     }
-    return false
+}
+
+/// Is this enough unexplained text to call it other text? Icons and edges are often read as one or two letters.
+func matters(_ rest: [String], short: Bool) -> Bool {
+    let text = rest.joined()
+    return text.count >= 3 || !digits(text).isEmpty || (short && !text.isEmpty)
+}
+
+/// Which share of the letters of this tree text is in these lines?
+func coverage(_ text: String, _ lines: [Line]) -> Double {
+    let screen = lines.flatMap { words($0.text) }, tree = words(text)
+    let found = tree.filter { word in screen.contains { sameWord(word, $0) } }
+    return Double(found.joined().count) / Double(max(1, tree.joined().count))
+}
+
+/// If a text is `unit` three to five times, gives back the unit. Used to read a row of five copies.
+func unit(_ row: String) -> String? {
+    for copies in [5, 4, 3] where !row.isEmpty && row.count % copies == 0 {
+        let part = String(row.prefix(row.count / copies))
+        if String(repeating: part, count: copies) == row { return part }
+    }
+    return nil
 }
 
 func inside(_ box: CGRect, _ frame: CGRect) -> Bool {
@@ -79,79 +126,139 @@ func inside(_ box: CGRect, _ frame: CGRect) -> Bool {
     return !cut.isNull && cut.width * cut.height >= minInside * box.width * box.height
 }
 
-/// `crop` reads one part of the picture again at a larger size. Small single words need this.
-/// `window` is the area that the picture shows. `full` is the frame of the whole AX window.
-public func compare(app: String, nodes: [Node], lines: [Line], window: CGRect, full: CGRect, crop: (CGRect) -> [Line]) -> Report {
+/// `before` and `after` are two reads of the tree. The picture was taken between them.
+/// `full` is the frame of the whole AX window. The picture can show only its content.
+public func compare(app: String, before: [Node], after: [Node], picture: Picture, full: CGRect) -> Report {
+    let window = picture.window, lines = picture.read()
     var report = Report(app: app)
     report.window = [window.width, window.height]
-    report.nodes = nodes.count
+    report.nodes = before.count
     report.ocr_lines = lines.count
-    var claimed = Set<Int>()
 
-    func finding(_ kind: String, _ role: String, _ tree: String, _ screen: String, _ frame: CGRect) -> Finding {
-        Finding(kind: kind, role: role, tree_text: tree, screen_text: screen,
-                frame: [frame.minX - window.minX, frame.minY - window.minY, frame.width, frame.height].map { Double($0.rounded()) })
+    // Only elements with the same text and frame in both reads are compared.
+    let keysBefore = Set(before.map(\.key)), keysAfter = Set(after.map(\.key))
+    let nodes = before.filter { keysAfter.contains($0.key) }
+    let unsteady = (before.filter { !keysAfter.contains($0.key) } + after.filter { !keysBefore.contains($0.key) }).filter { !$0.texts.isEmpty }
+    func view(_ node: Node) -> CGRect {
+        let cut = node.frame.intersection(node.clip).intersection(window)
+        return cut.isNull ? .zero : cut
     }
-    func near(_ frame: CGRect) -> [Int] { lines.indices.filter { inside(lines[$0].box, frame.intersection(window)) } }
+
+    func finding(_ kind: String, _ role: String, _ tree: String, _ screen: String, _ frame: CGRect, _ clip: CGRect? = nil) -> Finding {
+        func relative(_ r: CGRect) -> [Double] { [r.minX - window.minX, r.minY - window.minY, r.width, r.height].map { Double($0.rounded()) } }
+        let area = frame.insetBy(dx: -8, dy: -4)
+        let near = (nodes + unsteady).filter { !$0.texts.isEmpty && view($0).intersects(area) }
+            .sorted { $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height }
+        return Finding(kind: kind, role: role, tree_text: tree, screen_text: screen, frame: relative(frame),
+                       scroll_area: clip.map(relative), near: near.prefix(12).map { "\($0.role): " + $0.texts.map { String($0.prefix(120)) }.joined(separator: " | ") })
+    }
+    func near(_ area: CGRect) -> [Line] { lines.filter { inside($0.box, area) } }
+    /// All tree texts on this line, also those of elements that changed.
+    func texts(at box: CGRect) -> [String] {
+        (nodes + unsteady).filter { node in
+            let cut = view(node).insetBy(dx: -4, dy: 0).intersection(box)
+            return !cut.isNull && cut.height >= 0.3 * box.height
+        }.flatMap(\.texts)
+    }
+    /// The unexplained words of a line, if three readings of it agree. Nil means that they do not agree.
+    func confirmed(_ line: Line, _ known: [String], short: Bool = false) -> [String]? {
+        let first = leftover(line.text, known)
+        for zoom in [3.0, 5.0] {
+            let again = picture.read(line.box.insetBy(dx: -3, dy: -2), zoom: zoom).map(\.text).joined(separator: " ")
+            let rest = leftover(again, known)
+            if !matters(rest, short: short) || !same(first.joined(), rest.joined()) { return nil }
+        }
+        return first
+    }
 
     // A title bar can be in the window but not in a picture of its content. Nothing can be said about it.
     func notPictured(_ frame: CGRect) -> Bool { !frame.intersects(window) && frame.intersects(full) }
 
+    report.displayed.changed = before.filter { !keysAfter.contains($0.key) && !words($0.displayed ?? "").isEmpty && !notPictured($0.frame) }.count
+    report.displayed.total = report.displayed.changed
     var open: [(node: Node, text: String)] = []
+    var claimed: [CGRect] = []  // places in the picture that belong to a visible element
     for node in nodes {
         guard let text = node.displayed, !words(text).isEmpty, !notPictured(node.frame) else { continue }
         report.displayed.total += 1
-        let candidates = near(node.frame)
-        let visibleArea = node.frame.intersection(window)
-        if shows(text, candidates.map { lines[$0] }) || (!visibleArea.isEmpty && shows(text, crop(visibleArea))) {
+        let area = view(node), candidates = near(area)
+        if !area.isEmpty && (shows(text, candidates) || shows(text, picture.read(area, zoom: 3)) || shows(text, picture.read(area, zoom: 5))) {
             report.displayed.visible += 1
-            let tree = compact(text)
-            for i in candidates {
-                let line = compact(lines[i].text)
-                if !line.isEmpty && (tree.contains(line) || line.contains(tree) || same(tree, line) || truncated(tree, lines[i].text)) {
-                    claimed.insert(i)
-                }
-            }
+            let own = candidates.filter { coverage($0.text, [Line(text: text, box: $0.box)]) > 0 }
+            claimed += own.isEmpty ? [area] : own.map { $0.box.insetBy(dx: -2, dy: -2).intersection(area) }
         } else {
             open.append((node, text))
         }
     }
-    // Only now, when every match has claimed its line, can a leftover line mean "differs".
+
     for (node, text) in open {
-        let candidates = near(node.frame)
-        let free = candidates.filter { !claimed.contains($0) && compact(lines[$0].text).count >= 2 }
-        var screen = free.map { lines[$0].text }
-        let visibleArea = node.frame.intersection(window)
-        if candidates.isEmpty && !visibleArea.isEmpty {
-            screen = crop(visibleArea).map(\.text).filter { compact($0).count >= 2 }
+        let area = view(node)
+        func add(_ kind: String, _ screen: String = "") {
+            switch kind {
+            case "tree-only": report.displayed.tree_only += 1
+            case "differs": report.displayed.differs += 1
+            case "scrolled-away": report.displayed.scrolled_away += 1
+            case "unreadable": report.displayed.unreadable += 1
+            default: report.displayed.visible += 1
+            }
+            let clip = node.clip.isInfinite ? nil : node.clip
+            if kind == "unreadable" { report.unreadable.append(finding(kind, node.role, text, screen, node.frame, clip)) }
+            else if kind != "visible" { report.findings.append(finding(kind, node.role, text, screen, node.frame, clip)) }
         }
-        claimed.formUnion(free)
-        let kind = screen.isEmpty ? "tree-only" : "differs"
-        if screen.isEmpty { report.displayed.tree_only += 1 } else { report.displayed.differs += 1 }
-        report.findings.append(finding(kind, node.role, text, screen.joined(separator: " "), node.frame))
+        if !node.clip.isInfinite && !node.frame.isEmpty {
+            let room = node.clip.intersection(window)
+            if area.isEmpty || area.height < 0.5 * min(node.frame.height, room.height) || area.width < 0.5 * min(node.frame.width, room.width) {
+                add("scrolled-away")
+                continue
+            }
+        }
+        if area.isEmpty { add("tree-only"); continue }
+        let own = near(area)
+        let short = compact(text).count <= maxTiled
+        let known = texts(at: area)
+        let free = own.filter { matters(leftover($0.text, known), short: short) }
+        let cut = area.width * area.height < 0.98 * node.frame.width * node.frame.height
+        if let line = free.first {
+            // Other text is in the place of this element.
+            let agreed = free.allSatisfy { confirmed($0, known, short: short) != nil }
+            add(cut || !agreed ? "unreadable" : "differs", free.count == 1 ? line.text : free.map(\.text).joined(separator: " "))
+            continue
+        }
+        let share = coverage(text, own)
+        if share > 0 { add(share >= 0.5 ? "visible" : "unreadable"); continue }
+        let ink = picture.ink(area.insetBy(dx: 1, dy: 1), without: claimed)
+        if ink.pixels < 4 { add(cut ? "unreadable" : "tree-only"); continue }
+        // Something is drawn there. Short texts get one more chance: a row of five copies is easier to read.
+        let readings = short ? [40.0, 64, 100].compactMap { unit(compact(picture.readTiled(ink.box, height: $0))) } : []
+        if readings.contains(where: { shape($0) == shape(text) }) {
+            add("visible")
+        } else if readings.count >= 2 && Set(readings.map(shape)).count == 1 && !cut {
+            add("differs", readings[0])
+        } else {
+            add("unreadable", readings.joined(separator: " / "))
+        }
     }
 
     for node in nodes {
         for text in node.descriptions where !words(text).isEmpty && !notPictured(node.frame) {
             report.descriptions.total += 1
-            if shows(text, near(node.frame).map { lines[$0] }) {
-                report.descriptions.visible += 1
-            } else {
-                report.descriptions.tree_only += 1
-                report.description_findings.append(finding("tree-only", node.role, text, "", node.frame))
-            }
+            if shows(text, near(view(node))) { report.descriptions.visible += 1 } else { report.descriptions.tree_only += 1 }
         }
     }
 
-    for (i, line) in lines.enumerated() where !claimed.contains(i) && compact(line.text).count >= 2 {
-        let texts = nodes.filter { inside(line.box, $0.frame) }
-            .flatMap { [$0.displayed].compactMap { $0 } + $0.descriptions + $0.other }
-        let known = Set(texts.flatMap(words))
-        let inTree = words(line.text).allSatisfy(known.contains)
-            || texts.contains { same(compact($0), compact(line.text)) || truncated(compact($0), line.text) }
-        if !inTree {
+    let everywhere = (nodes + unsteady).flatMap(\.texts).map(compact)
+    for line in lines {
+        let known = texts(at: line.box), rest = leftover(line.text, known)
+        guard rest.joined().count >= 3, !everywhere.contains(where: { $0.contains(rest.joined()) || same($0, rest.joined()) }) else { continue }
+        // Text on a place that changed, or that already belongs to a `differs`, is not reported again.
+        if unsteady.contains(where: { view($0).height < 100 && view($0).insetBy(dx: -4, dy: -4).intersects(line.box) }) { continue }
+        if report.findings.contains(where: { $0.kind == "differs" && compact($0.screen_text).contains(compact(line.text)) }) { continue }
+        if let words = confirmed(line, known) {
             report.screen_only += 1
-            report.findings.append(finding("screen-only", "", "", line.text, line.box))
+            report.findings.append(finding("screen-only", "", "", words.count == Set(AXDiffCore.words(line.text)).count ? line.text : words.joined(separator: " "), line.box))
+        } else {
+            report.unreadable_lines += 1
+            report.unreadable.append(finding("unreadable", "", "", line.text, line.box))
         }
     }
     return report
