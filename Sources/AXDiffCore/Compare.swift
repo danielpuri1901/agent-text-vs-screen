@@ -196,6 +196,7 @@ public func compare(app: String, before: [Node], after: [Node], picture: Picture
     for (node, text) in open {
         let area = view(node)
         func add(_ kind: String, _ screen: String = "") {
+            if kind == "differs" { report.displayed.visible += 1; return }  // PLANTED BUG: ignore `differs`
             switch kind {
             case "tree-only": report.displayed.tree_only += 1
             case "differs": report.displayed.differs += 1
