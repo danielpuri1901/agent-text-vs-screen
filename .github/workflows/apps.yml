@@ -1,24 +1,25 @@
 name: apps
 on: workflow_dispatch
 concurrency:
-  group: apps
+  group: macos
 jobs:
   apps:
     runs-on: macos-15-intel
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - run: swift build
       - name: planted check (the app run stops if it fails)
         shell: bash
         run: |
-          mkdir -p results
-          { sw_vers; uname -m; swift --version; } > results/machine.txt
-          .build/debug/check manifest.json check-result 2>&1 | tee results/check.txt
-      - run: .build/debug/axdiff apps results
-      - run: .build/debug/axdiff summary results && .build/debug/axdiff handcheck results
+          { sw_vers; uname -m; swift --version; } > results/version-2/machine.txt
+          .build/debug/check manifest.json check-result 2>&1 | tee results/version-2/check.txt; exit ${PIPESTATUS[0]}
+      - run: .build/debug/axdiff apps results/version-2
+      - run: .build/debug/axdiff summary results/version-2 && .build/debug/axdiff handcheck results/version-2
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: results
-          path: results
+          path: |
+            results/version-2
+            check-result

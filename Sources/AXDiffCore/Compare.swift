@@ -90,13 +90,16 @@ func shows(_ text: String, _ lines: [Line]) -> Bool {
 func leftover(_ line: String, _ texts: [String]) -> [String] {
     if texts.contains(where: { same(compact($0), compact(line)) || truncated(compact($0), line) }) { return [] }
     let known = Set(texts.flatMap(words)).sorted { $0.count > $1.count }
-    return words(line).filter { word in
+    let all = words(line)
+    return all.enumerated().filter { i, word in
         if known.contains(where: { sameWord($0, word) }) { return false }
+        // Recognition can lose letters at both ends of a line.
+        if (i == 0 || i == all.count - 1) && word.count >= 3 && known.contains(where: { $0.contains(word) }) { return false }
         // Recognition can join neighbours: "AllDictionary" is explained by "All" and "Dictionary".
         var rest = word
         for part in known where part.count >= 2 { rest = rest.replacingOccurrences(of: part, with: "") }
         return rest.count > 1
-    }
+    }.map(\.element)
 }
 
 /// Is this enough unexplained text to call it other text? Icons and edges are often read as one or two letters.
@@ -160,15 +163,14 @@ public func compare(app: String, before: [Node], after: [Node], picture: Picture
             return !cut.isNull && cut.height >= 0.3 * box.height
         }.flatMap(\.texts)
     }
-    /// The unexplained words of a line, if three readings of it agree. Nil means that they do not agree.
-    func confirmed(_ line: Line, _ known: [String], short: Bool = false) -> [String]? {
-        let first = leftover(line.text, known)
-        for zoom in [3.0, 5.0] {
-            let again = picture.read(line.box.insetBy(dx: -3, dy: -2), zoom: zoom).map(\.text).joined(separator: " ")
-            let rest = leftover(again, known)
-            if !matters(rest, short: short) || !same(first.joined(), rest.joined()) { return nil }
-        }
-        return first
+    /// Reads a line two more times, enlarged. If all three readings agree on the unexplained words, gives back the best
+    /// reading and these words. Nil means that they do not agree.
+    func confirmed(_ line: Line, short: Bool = false) -> (text: String, rest: [String])? {
+        let wide = line.box.insetBy(dx: -0.6 * line.box.height, dy: -2), known = texts(at: wide)
+        let readings = [line.text] + [3.0, 5.0].map { picture.read(wide, zoom: $0).map(\.text).joined(separator: " ") }
+        let rests = readings.map { leftover($0, known) }
+        guard rests.allSatisfy({ matters($0, short: short) && same(rests[1].joined(), $0.joined()) }) else { return nil }
+        return (readings[1], rests[1])
     }
 
     // A title bar can be in the window but not in a picture of its content. Nothing can be said about it.
@@ -215,13 +217,16 @@ public func compare(app: String, before: [Node], after: [Node], picture: Picture
         if area.isEmpty { add("tree-only"); continue }
         let own = near(area)
         let short = compact(text).count <= maxTiled
+        // Some apps report a frame that is a little off. Then the text stands next to its frame.
+        if !short && shows(text, near(area.insetBy(dx: -20, dy: -20))) { add("unreadable", "the text stands next to its frame"); continue }
         let known = texts(at: area)
         let free = own.filter { matters(leftover($0.text, known), short: short) }
         let cut = area.width * area.height < 0.98 * node.frame.width * node.frame.height
-        if let line = free.first {
+        if !free.isEmpty {
             // Other text is in the place of this element.
-            let agreed = free.allSatisfy { confirmed($0, known, short: short) != nil }
-            add(cut || !agreed ? "unreadable" : "differs", free.count == 1 ? line.text : free.map(\.text).joined(separator: " "))
+            let sure = free.compactMap { confirmed($0, short: short)?.text }
+            if sure.count == free.count && !cut { add("differs", sure.joined(separator: " ")) }
+            else { add("unreadable", free.map(\.text).joined(separator: " ")) }
             continue
         }
         let share = coverage(text, own)
@@ -253,9 +258,9 @@ public func compare(app: String, before: [Node], after: [Node], picture: Picture
         // Text on a place that changed, or that already belongs to a `differs`, is not reported again.
         if unsteady.contains(where: { view($0).height < 100 && view($0).insetBy(dx: -4, dy: -4).intersects(line.box) }) { continue }
         if report.findings.contains(where: { $0.kind == "differs" && compact($0.screen_text).contains(compact(line.text)) }) { continue }
-        if let words = confirmed(line, known) {
+        if let (text, rest) = confirmed(line), rest.joined().count >= 3 {
             report.screen_only += 1
-            report.findings.append(finding("screen-only", "", "", words.count == Set(AXDiffCore.words(line.text)).count ? line.text : words.joined(separator: " "), line.box))
+            report.findings.append(finding("screen-only", "", "", rest.count == words(text).count ? text : rest.joined(separator: " "), line.box))
         } else {
             report.unreadable_lines += 1
             report.unreadable.append(finding("unreadable", "", "", line.text, line.box))

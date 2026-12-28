@@ -45,6 +45,7 @@ public struct Counts: Codable {
 
 public struct Report: Codable {
     public var app: String
+    public var group = ""  // held-out, or old: version 1 also ran on these apps
     public var status = "ok"
     public var error = ""
     public var image = ""

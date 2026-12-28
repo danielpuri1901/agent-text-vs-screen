@@ -9,19 +9,16 @@ func reports(_ results: URL) throws -> [Report] {
 }
 
 struct AppSummary: Codable {
-    var app, status: String
-    var displayed_total, displayed_visible, tree_only, differs, screen_only: Int
-    var not_visible_percent: Double?
-    var descriptions_total, descriptions_not_visible: Int
-    var descriptions_not_visible_percent: Double?
+    var app, group, status: String
+    var displayed_total, visible, in_view_but_not_visible, scrolled_away, changed_while_reading, unreadable: Int
+    var in_view_but_not_visible_percent, scrolled_away_percent, both_percent, not_judged_percent: Double?
+    var findings: [String: Int]
+    var unreadable_lines, descriptions_total, descriptions_not_visible: Int
 }
 
 struct Summary: Codable {
     var baseline_percent_android_nodes_clay: Double
-    var apps: [AppSummary]
-    var pooled: AppSummary
-    /// Added after the first run, because one app holds most of the texts.
-    var pooled_without_activity_monitor: AppSummary
+    var apps, groups: [AppSummary]
 }
 
 func percent(_ part: Int, _ total: Int) -> Double? {
@@ -30,22 +27,22 @@ func percent(_ part: Int, _ total: Int) -> Double? {
 
 func row(_ name: String, _ status: String, _ list: [Report]) -> AppSummary {
     func sum(_ value: (Report) -> Int) -> Int { list.reduce(0) { $0 + value($1) } }
-    let total = sum { $0.displayed.total }, treeOnly = sum { $0.displayed.tree_only }, differs = sum { $0.displayed.differs }
-    let labels = sum { $0.descriptions.total }, hidden = sum { $0.descriptions.tree_only }
-    return AppSummary(app: name, status: status, displayed_total: total, displayed_visible: sum { $0.displayed.visible },
-                      tree_only: treeOnly, differs: differs, screen_only: sum { $0.screen_only },
-                      not_visible_percent: percent(treeOnly + differs, total),
-                      descriptions_total: labels, descriptions_not_visible: hidden,
-                      descriptions_not_visible_percent: percent(hidden, labels))
+    let total = sum { $0.displayed.total }, hidden = sum { $0.displayed.tree_only + $0.displayed.differs }
+    let scrolled = sum { $0.displayed.scrolled_away }, changed = sum { $0.displayed.changed }, unreadable = sum { $0.displayed.unreadable }
+    return AppSummary(app: name, group: list.first?.group ?? "", status: status, displayed_total: total, visible: sum { $0.displayed.visible },
+                      in_view_but_not_visible: hidden, scrolled_away: scrolled, changed_while_reading: changed, unreadable: unreadable,
+                      in_view_but_not_visible_percent: percent(hidden, total), scrolled_away_percent: percent(scrolled, total),
+                      both_percent: percent(hidden + scrolled, total), not_judged_percent: percent(changed + unreadable, total),
+                      findings: Dictionary(grouping: list.flatMap(\.findings), by: \.kind).mapValues(\.count),
+                      unreadable_lines: sum { $0.unreadable_lines }, descriptions_total: sum { $0.descriptions.total },
+                      descriptions_not_visible: sum { $0.descriptions.tree_only })
 }
 
 func summary(_ results: URL) throws {
     let list = try reports(results)
-    let out = Summary(baseline_percent_android_nodes_clay: 10.6,
-                      apps: list.map { row($0.app, $0.status, [$0]) },
-                      pooled: row("all apps", "ok", list.filter { $0.status == "ok" }),
-                      pooled_without_activity_monitor: row("all apps but Activity Monitor", "ok",
-                                                           list.filter { $0.status == "ok" && $0.app != "Activity Monitor" }))
+    let groups = Dictionary(grouping: list.filter { $0.status == "ok" }, by: \.group)
+    let out = Summary(baseline_percent_android_nodes_clay: 10.6, apps: list.map { row($0.app, $0.status, [$0]) },
+                      groups: groups.keys.sorted().map { row("all \($0) apps", "ok", groups[$0]!) })
     try writeJSON(out, to: results.appendingPathComponent("summary.json"))
 }
 
@@ -91,37 +88,38 @@ func handcheck(_ results: URL) throws {
     }
     var random = Seeded(state: 20261228)
     var groups: [String: [(Report, Finding)]] = [:]
-    for report in try reports(results) {
+    for report in try reports(results) where report.group == "held-out" {
         for finding in report.findings { groups["\(report.app)|\(finding.kind)", default: []].append((report, finding)) }
     }
     var queues = groups.keys.sorted().map { groups[$0]!.shuffled(using: &random) }
     var sample: [(Report, Finding)] = []
-    // Take one from each app and kind in turn until there are 100 or nothing is left.
-    while sample.count < 100 && queues.contains(where: { !$0.isEmpty }) {
-        for i in queues.indices where !queues[i].isEmpty && sample.count < 100 { sample.append(queues[i].removeLast()) }
+    // Take one from each app and kind in turn until there are 100 or nothing is left. At most 25 come from one app.
+    func open(_ i: Int) -> Bool { queues[i].last.map { next in sample.filter { $0.0.app == next.0.app }.count < 25 } ?? false }
+    while sample.count < 100 && queues.indices.contains(where: open) {
+        for i in queues.indices where open(i) && sample.count < 100 { sample.append(queues[i].removeLast()) }
     }
 
     func cell(_ text: String) -> String { "\"" + text.replacingOccurrences(of: "\"", with: "\"\"") + "\"" }
-    var csv = "id,app,kind,tree_text,screen_text,verdict,note\n"
+    var csv = "id,app,kind,tree_text,screen_text,near,verdict,note\n"
     for (i, (report, finding)) in sample.enumerated() {
-        csv += "\(i + 1),\(cell(report.app)),\(finding.kind),\(cell(finding.tree_text)),\(cell(finding.screen_text)),,\n"
+        csv += "\(i + 1),\(cell(report.app)),\(finding.kind),\(cell(finding.tree_text)),\(cell(finding.screen_text)),\(cell(finding.near.joined(separator: "\n"))),,\n"
     }
     try csv.write(to: results.appendingPathComponent("handcheck.csv"), atomically: true, encoding: .utf8)
 
     let sheets = results.appendingPathComponent("sheets")
     try? FileManager.default.removeItem(at: sheets)
     try FileManager.default.createDirectory(at: sheets, withIntermediateDirectories: true)
-    for start in stride(from: 0, to: sample.count, by: 10) {
-        try drawSheet(Array(sample[start..<min(start + 10, sample.count)]), first: start + 1, results: results,
-                      to: sheets.appendingPathComponent(String(format: "sheet-%02d.png", start / 10 + 1)))
+    for start in stride(from: 0, to: sample.count, by: 6) {
+        try drawSheet(Array(sample[start..<min(start + 6, sample.count)]), first: start + 1, results: results,
+                      to: sheets.appendingPathComponent(String(format: "sheet-%02d.png", start / 6 + 1)))
     }
     print("\(sample.count) of \(groups.values.reduce(0) { $0 + $1.count }) findings sampled")
 }
 
-/// One row per finding: a part of the window with the element frame outlined, then the texts.
+/// One row per finding: the element with its surroundings, the whole window, then the texts.
+/// Red is the element or line. Blue is the visible part of the scroll areas around it. Grey is outside the picture.
 func drawSheet(_ rows: [(Report, Finding)], first: Int, results: URL, to url: URL) throws {
-    let width = 1200.0, rowHeight = 200.0, cropWidth = 640.0
-    let height = rowHeight * Double(rows.count)
+    let width = 1700.0, rowHeight = 320.0, height = rowHeight * Double(rows.count)
     guard let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(width), pixelsHigh: Int(height),
                                         bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
                                         colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0),
@@ -130,37 +128,47 @@ func drawSheet(_ rows: [(Report, Finding)], first: Int, results: URL, to url: UR
     NSGraphicsContext.current = context
     NSColor.white.setFill()
     NSRect(x: 0, y: 0, width: width, height: height).fill()
+    func rect(_ f: [Double]) -> CGRect { CGRect(x: f[0], y: f[1], width: f[2], height: f[3]) }
     for (n, (report, finding)) in rows.enumerated() {
-        let bottom = height - rowHeight * Double(n + 1)
+        let top = height - rowHeight * Double(n)
         let picture = try loadImage(results.appendingPathComponent("apps/\(report.image)").path)
-        let scale = Double(picture.width) / report.window[0]
-        let f = finding.frame
-        // Context around the frame, at least 320 x 100 points, moved back inside the window.
-        let w = min(report.window[0], max(320, f[2] + 80)), h = min(report.window[1], max(100, f[3] + 60))
-        let x = max(0, min(f[0] + f[2] / 2 - w / 2, report.window[0] - w))
-        let y = max(0, min(f[1] + f[3] / 2 - h / 2, report.window[1] - h))
-        let zoom = min(cropWidth / w, (rowHeight - 10) / h)
-        if let cut = picture.cropping(to: CGRect(x: x * scale, y: y * scale, width: w * scale, height: h * scale)) {
-            context.cgContext.draw(cut, in: CGRect(x: 5, y: bottom + rowHeight - 5 - h * zoom, width: w * zoom, height: h * zoom))
+        let window = CGRect(x: 0, y: 0, width: report.window[0], height: report.window[1]), frame = rect(finding.frame)
+        /// Draws `part` (window points, y down) into a box of the sheet.
+        func show(_ part: CGRect, x: Double, width: Double) {
+            let zoom = min(width / part.width, (rowHeight - 10) / part.height)
+            func place(_ r: CGRect) -> CGRect {
+                CGRect(x: x + (r.minX - part.minX) * zoom, y: top - 5 - (r.maxY - part.minY) * zoom, width: r.width * zoom, height: r.height * zoom)
+            }
+            context.cgContext.saveGState()
+            context.cgContext.clip(to: place(part))
+            NSColor.lightGray.setFill()
+            place(part).fill()
+            context.cgContext.draw(picture, in: place(window))
+            for (box, color) in [(finding.scroll_area.map(rect), NSColor.blue), (frame, .red)] {
+                guard let box else { continue }
+                color.setStroke()
+                let line = NSBezierPath(rect: place(box))
+                line.lineWidth = 2
+                line.stroke()
+            }
+            context.cgContext.restoreGState()
         }
-        context.cgContext.saveGState()
-        context.cgContext.clip(to: CGRect(x: 0, y: bottom, width: cropWidth + 10, height: rowHeight))
-        NSColor.red.setStroke()
-        let outline = NSBezierPath(rect: NSRect(x: 5 + (f[0] - x) * zoom, y: bottom + rowHeight - 5 - (f[1] - y + f[3]) * zoom,
-                                                width: f[2] * zoom, height: f[3] * zoom))
-        outline.lineWidth = 2
-        outline.stroke()
-        context.cgContext.restoreGState()
-        let outside = f[0] >= report.window[0] || f[1] >= report.window[1] || f[0] + f[2] <= 0 || f[1] + f[3] <= 0
+        let grow = CGSize(width: max(40, (320 - frame.width) / 2), height: max(30, (150 - frame.height) / 2))
+        show(frame.insetBy(dx: -grow.width, dy: -grow.height), x: 5, width: 640)
+        // The whole window, and up to half a window more on each side when the frame is outside.
+        show(window.union(frame).intersection(window.insetBy(dx: -window.width / 2, dy: -window.height / 2)), x: 655, width: 440)
         let text = """
         id \(first + n)   \(report.app)   \(finding.kind)   \(finding.role)
-        tree: \(finding.tree_text.prefix(160))
-        screen: \(finding.screen_text.prefix(160))\(outside ? "\n(the frame is outside the window)" : "")
+        tree: \(finding.tree_text.prefix(200))
+        screen: \(finding.screen_text.prefix(200))
+        frame x, y, width, height: \(finding.frame.map { String(Int($0)) }.joined(separator: ", "))\(frame.intersects(window) ? "" : " (outside the window)")
+        tree texts at this place:
+        \(finding.near.map { String($0.prefix(90)) }.joined(separator: "\n"))
         """
-        text.draw(in: NSRect(x: cropWidth + 20, y: bottom + 5, width: width - cropWidth - 30, height: rowHeight - 15),
-                  withAttributes: [.font: NSFont.systemFont(ofSize: 15), .foregroundColor: NSColor.black])
+        text.draw(in: NSRect(x: 1105, y: top - rowHeight + 5, width: width - 1110, height: rowHeight - 10),
+                  withAttributes: [.font: NSFont.systemFont(ofSize: 14), .foregroundColor: NSColor.black])
         NSColor.gray.setFill()
-        NSRect(x: 0, y: bottom, width: width, height: 1).fill()
+        NSRect(x: 0, y: top - rowHeight, width: width, height: 1).fill()
     }
     NSGraphicsContext.restoreGraphicsState()
     try bitmap.representation(using: .png, properties: [:])!.write(to: url)

@@ -33,10 +33,11 @@ func readWindow(pid: pid_t) throws -> (nodes: [Node], frame: CGRect) {
     guard AXIsProcessTrusted() else { throw Failure("No accessibility permission for this process.") }
     let app = AXUIElementCreateApplication(pid)
     AXUIElementSetMessagingTimeout(app, 5)
-    let windows = attribute(app, kAXWindowsAttribute) as? [AXUIElement] ?? []
+    let windows = (attribute(app, kAXWindowsAttribute) as? [AXUIElement] ?? []).filter { string($0, kAXRoleAttribute) == kAXWindowRole }
     guard let window = windows.max(by: { frame($0).width * frame($0).height < frame($1).width * frame($1).height }) else {
         throw Failure("Process \(pid) has no accessibility window.")
     }
+    if [kAXDialogSubrole, kAXSystemDialogSubrole].contains(string(window, kAXSubroleAttribute)) { throw Failure("The window is a dialog.") }
     var nodes: [Node] = []
     var seen = Set<AXUIElement>()
     func walk(_ element: AXUIElement, depth: Int, clip: CGRect) throws {
@@ -143,7 +144,8 @@ public struct Picture {
             .integral.intersection(CGRect(x: 0, y: 0, width: bitmap.width, height: bitmap.height))
     }
 
-    func read() -> [Line] { bitmap.makeImage().map { recognise($0, area: window) } ?? [] }
+    /// The whole picture. One pixel per point is too small for Vision: it loses letters at the ends of lines.
+    func read() -> [Line] { read(window, zoom: max(1, 2 / scale)) }
 
     /// Enlarges a part, puts it on a wide margin of its own background colour and reads it.
     func read(_ part: CGRect, zoom: Double, copies: Int = 1) -> [Line] {
