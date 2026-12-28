@@ -93,11 +93,11 @@ AXWindow: Activity Monitor – My Processes",right,The row is outside the visibl
 AXWindow: CoreServices
 AXList: icon view",right,The icon shows the word exec. It is part of the drawing and not in the tree.
 70,Finder,screen-only,,appplaceholdersy ArchivingExceptio AskToMessagesH,"AXWindow: CoreServices
-AXList: icon view",wrong,The picture shows a wrapped name or parts of neighbouring file names. The tree holds the full names of other icons, so probably of these too. The report does not store it. Undecided counts as wrong.
+AXList: icon view",wrong,"The picture shows a wrapped name or parts of neighbouring file names. The tree holds the full names of other icons, so probably of these too. The report does not store it. Undecided counts as wrong."
 71,Finder,screen-only,,AppleScript Utility ApplicationFirewa,"AXWindow: CoreServices
-AXList: icon view",wrong,The picture shows a wrapped name or parts of neighbouring file names. The tree holds the full names of other icons, so probably of these too. The report does not store it. Undecided counts as wrong.
+AXList: icon view",wrong,"The picture shows a wrapped name or parts of neighbouring file names. The tree holds the full names of other icons, so probably of these too. The report does not store it. Undecided counts as wrong."
 72,Finder,screen-only,,Il.bundle,"AXWindow: CoreServices
-AXList: icon view",wrong,The picture shows a wrapped name or parts of neighbouring file names. The tree holds the full names of other icons, so probably of these too. The report does not store it. Undecided counts as wrong.
+AXList: icon view",wrong,"The picture shows a wrapped name or parts of neighbouring file names. The tree holds the full names of other icons, so probably of these too. The report does not store it. Undecided counts as wrong."
 73,System Settings,scrolled-away,Wallpaper,,"AXStaticText: Wallpaper
 AXOutline: Sidebar",right,Cut at the lower edge of the sidebar. Only the tops of the letters are visible.
 74,System Settings,tree-only,Notifications,,,wrong,"Wrong kind: the text is not visible, but the row is scrolled away. The app gives it a frame of size zero."
