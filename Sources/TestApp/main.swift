@@ -1,6 +1,7 @@
 // A window with planted differences between the accessibility tree and the pixels.
 // usage: testapp <manifest.json> <picture.png>
-// It draws its own view into the picture file (no screen capture), prints its content frame and waits.
+// It prints its content frame and waits. For each line on stdin it draws its own view into the picture file
+// (no screen capture) and prints "drawn".
 import AppKit
 import AXDiffCore
 
@@ -12,12 +13,14 @@ final class Flipped: NSView {
 final class Drawn: NSView {
     var text = ""
     var fill = NSColor.clear
+    var ink = NSColor.black
+    var size = 15.0
     var spoken: String?
     override var isFlipped: Bool { true }
     override func draw(_ dirty: NSRect) {
         fill.setFill()
         bounds.fill()
-        text.draw(at: NSPoint(x: 4, y: 3), withAttributes: [.font: NSFont.systemFont(ofSize: 15), .foregroundColor: NSColor.black])
+        text.draw(at: NSPoint(x: 4, y: 3), withAttributes: [.font: NSFont.systemFont(ofSize: size), .foregroundColor: ink])
     }
     override func isAccessibilityElement() -> Bool { spoken != nil }
     override func accessibilityRole() -> NSAccessibility.Role? { spoken == nil ? .unknown : .staticText }
@@ -30,6 +33,29 @@ func picture(of text: String) -> NSImage {
         rect.fill()
         text.draw(at: NSPoint(x: 8, y: 10), withAttributes: [.font: NSFont.boldSystemFont(ofSize: 16), .foregroundColor: NSColor.black])
         return true
+    }
+}
+
+/// The scrolled table. It shows three rows, the other rows lie over the panel below it.
+let table = NSScrollView(frame: NSRect(x: 920, y: 290, width: 340, height: 60))
+
+/// A list that is sorted again five times a second. New rows come in at the top, like in a process list.
+final class Live: NSView {
+    let labels = (0..<4).map { _ in NSTextField(labelWithString: "") }
+    var newest = 1000
+    override var isFlipped: Bool { true }
+    func start() {
+        for (i, label) in labels.enumerated() {
+            label.frame = NSRect(x: 0, y: Double(i) * 20, width: 150, height: 18)
+            addSubview(label)
+        }
+        let timer = Timer(timeInterval: 0.2, repeats: true) { [self] _ in sort() }
+        RunLoop.main.add(timer, forMode: .common)
+        sort()
+    }
+    func sort() {
+        newest += 1
+        for (i, label) in labels.enumerated() { label.stringValue = "Job \(newest - i) running" }
     }
 }
 
@@ -95,6 +121,69 @@ func place(_ item: Planted, in root: NSView) {
         icon.setAccessibilityElement(true)
         icon.setAccessibilityLabel(item.tree)
         add(icon, 24, 24)
+    case "display":
+        let view = Drawn()
+        (view.text, view.spoken, view.fill, view.ink, view.size) = (item.screen, item.tree, .darkGray, .white, 36)
+        add(view, 30, 48)
+    case "key":
+        let button = NSButton(title: item.screen, target: nil, action: nil)
+        button.setAccessibilityTitle(item.tree)
+        add(button, 40, 30)
+    case "segment":
+        let button = NSButton(title: item.screen, target: nil, action: nil)
+        button.isBordered = false
+        button.font = .systemFont(ofSize: 11.5)
+        button.contentTintColor = .darkGray
+        add(button, button.intrinsicContentSize.width, 18)
+    case "search":
+        let field = NSSearchField()
+        field.placeholderString = "Search"
+        add(field, 200, 26)
+    case "cell":
+        let view = label(item.screen)
+        view.alignment = .right
+        add(view, 50, 18)
+    case "stale cell":
+        let view = Drawn()
+        (view.text, view.spoken, view.size) = (item.screen, item.tree, 13)
+        add(view, 50, 18)
+    case "faint digit":
+        let view = label(item.tree)
+        view.alphaValue = 0
+        add(view, 50, 18)
+    case "row":
+        if table.superview == nil {
+            table.documentView = Flipped(frame: NSRect(x: 0, y: 0, width: 340, height: 180))
+            table.drawsBackground = false
+            root.addSubview(table)
+        }
+        let view = label(item.tree)
+        view.frame = NSRect(x: item.x - table.frame.minX, y: item.y - table.frame.minY, width: 200, height: 18)
+        table.documentView!.addSubview(view)
+    case "small":
+        let view = label(item.screen)
+        view.font = .systemFont(ofSize: 9)
+        view.textColor = .gray
+        add(view, 210, 13)
+    case "tiny":
+        let view = label(item.screen)
+        view.font = NSFont(name: "Georgia-Italic", size: 7)
+        view.textColor = .lightGray
+        add(view, 210, 11)
+    case "small drawn", "small stale":
+        let view = Drawn()
+        (view.text, view.size, view.ink) = (item.screen, 9, .gray)
+        if item.kind == "differs" { view.spoken = item.tree }
+        add(view, 210, 18)
+    case "live":
+        let view = Live()
+        add(view, 150, 80)
+        view.start()
+    case "document":
+        let view = NSTextView()
+        view.string = item.screen
+        view.isRichText = false
+        add(view, 160, 60)
     default: fatalError("unknown how: \(item.how)")
     }
 }
@@ -104,9 +193,9 @@ let items = try readJSON([Planted].self, from: URL(fileURLWithPath: arguments[1]
 let app = NSApplication.shared
 app.setActivationPolicy(.accessory)
 app.appearance = NSAppearance(named: .aqua)
-let window = NSWindow(contentRect: NSRect(x: 60, y: 60, width: 900, height: 620), styleMask: [.titled], backing: .buffered, defer: false)
+let window = NSWindow(contentRect: NSRect(x: 60, y: 60, width: 1300, height: 620), styleMask: [.titled], backing: .buffered, defer: false)
 window.title = "Planted differences"
-let root = Flipped(frame: NSRect(x: 0, y: 0, width: 900, height: 620))
+let root = Flipped(frame: NSRect(x: 0, y: 0, width: 1300, height: 620))
 root.wantsLayer = true
 root.layer?.backgroundColor = NSColor.white.cgColor
 window.contentView = root
@@ -114,15 +203,25 @@ items.forEach { place($0, in: root) }
 window.orderFrontRegardless()  // visible, but it does not take the focus
 
 DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-    root.layoutSubtreeIfNeeded()
-    let bitmap = root.bitmapImageRepForCachingDisplay(in: root.bounds)!
-    root.cacheDisplay(in: root.bounds, to: bitmap)
-    try! bitmap.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: arguments[2]))
     // Accessibility counts y from the top of the primary screen.
     let frame = window.convertToScreen(root.frame)
     let top = NSScreen.screens[0].frame.height - frame.maxY
     print("ready \(frame.minX),\(top),\(frame.width),\(frame.height)")
     fflush(stdout)
 }
-DispatchQueue.main.asyncAfter(deadline: .now() + 120) { exit(0) }  // never left running
+Thread.detachNewThread {
+    while readLine() != nil {
+        DispatchQueue.main.sync {
+            // One pixel per point, like the display of the CI runner. This is harder to read than a Retina picture.
+            let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(root.bounds.width), pixelsHigh: Int(root.bounds.height),
+                                          bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                          colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+            root.cacheDisplay(in: root.bounds, to: bitmap)
+            try! bitmap.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: arguments[2]))
+        }
+        print("drawn")
+        fflush(stdout)
+    }
+}
+DispatchQueue.main.asyncAfter(deadline: .now() + 180) { exit(0) }  // never left running
 app.run()

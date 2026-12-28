@@ -1,0 +1,35 @@
+The extended planted check, run on the comparer of version 1 (git tag version-1). It must fail.
+Local run 2026-12-28 12:17 UTC, macOS 26.5, arm64
+picture: the test app's own drawing
+differs: found 5 of 7
+screen-only: found 5 of 5
+tree-only: found 9 of 11
+normal controls: 67
+displayed tree texts: 87, recognised lines: 75
+MISSED differs key: tree "3" screen "8"
+MISSED differs stale cell: tree "4" screen "7"
+MISSED tree-only row: tree "Font worker 2.84" screen ""
+MISSED tree-only row: tree "Sound helper 3.30" screen ""
+FALSE ALARM tree-only AXStaticText: tree "0" screen ""
+FALSE ALARM tree-only AXButton: tree "9" screen ""
+FALSE ALARM tree-only AXButton: tree "3" screen ""
+FALSE ALARM tree-only AXStaticText: tree "3" screen ""
+FALSE ALARM tree-only AXStaticText: tree "0" screen ""
+FALSE ALARM tree-only AXStaticText: tree "4" screen ""
+FALSE ALARM tree-only AXStaticText: tree "6" screen ""
+FALSE ALARM differs AXStaticText: tree "Font worker 2.84" screen "700ULG otaro"
+FALSE ALARM differs AXStaticText: tree "Sound helper 3.30" screen "Format your notes with tables, titles, checklis"
+FALSE ALARM differs AXStaticText: tree "Job 1005 running" screen "Job 1007 running"
+FALSE ALARM differs AXStaticText: tree "Job 1004 running" screen "Job 1006 running"
+FALSE ALARM differs AXStaticText: tree "Job 1003 running" screen "Job 1005 running"
+FALSE ALARM differs AXStaticText: tree "Job 1002 running" screen "Job 1004 running"
+FALSE ALARM differs AXStaticText: tree "Invite others to view or change it" screen "Jutte others to zdew or change tt"
+FALSE ALARM differs AXStaticText: tree "Copying gigabytes, only minutes left" screen "Copytng glpabgites, orly mboutes loft"
+FALSE ALARM screen-only : tree "" screen "Priusey pollcy and legal agneement"
+FALSE ALARM screen-only : tree "" screen "All Dictionary Thesaurus Apple Wikipedia"
+FALSE ALARM screen-only : tree "" screen "(Q earch"
+FALSE ALARM screen-only : tree "" screen "924 7"
+FALSE ALARM screen-only : tree "" screen "Format your notes with tables, titles, checklists Job 1007 running"
+descriptions not drawn: 2 of 2
+missed: 4, false alarms: 20
+exit status 1

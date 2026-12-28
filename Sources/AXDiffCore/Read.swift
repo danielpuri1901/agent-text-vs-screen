@@ -121,10 +121,11 @@ func recognise(_ image: CGImage, window: CGRect, part: CGRect) -> [Line] {
 }
 
 /// The whole pipeline for one window. Without `frame`, it takes the picture itself and writes it to `path`.
-public func diff(app: String, pid: pid_t, image path: String, frame given: CGRect?) throws -> Report {
+/// With `frame`, `draw` must write the picture.
+public func diff(app: String, pid: pid_t, image path: String, frame given: CGRect?, draw: () throws -> Void = {}) throws -> Report {
     let (nodes, windowFrame) = try readWindow(pid: pid)
     let frame = given ?? windowFrame
-    if given == nil { try capture(pid: pid, frame: frame, to: path) }
+    if given == nil { try capture(pid: pid, frame: frame, to: path) } else { try draw() }
     let picture = try loadImage(path)
     var report = compare(app: app, nodes: nodes, lines: recognise(picture, area: frame),
                          window: frame, full: windowFrame) {
