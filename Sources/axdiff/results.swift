@@ -1,5 +1,6 @@
 import AppKit
 import AXDiffCore
+import TabularData
 
 func reports(_ results: URL) throws -> [Report] {
     let folder = results.appendingPathComponent("apps")
@@ -19,6 +20,8 @@ struct Summary: Codable {
     var baseline_percent_android_nodes_clay: Double
     var apps: [AppSummary]
     var pooled: AppSummary
+    /// Added after the first run, because one app holds most of the texts.
+    var pooled_without_activity_monitor: AppSummary
 }
 
 func percent(_ part: Int, _ total: Int) -> Double? {
@@ -40,7 +43,9 @@ func summary(_ results: URL) throws {
     let list = try reports(results)
     let out = Summary(baseline_percent_android_nodes_clay: 10.6,
                       apps: list.map { row($0.app, $0.status, [$0]) },
-                      pooled: row("all apps", "ok", list.filter { $0.status == "ok" }))
+                      pooled: row("all apps", "ok", list.filter { $0.status == "ok" }),
+                      pooled_without_activity_monitor: row("all apps but Activity Monitor", "ok",
+                                                           list.filter { $0.status == "ok" && $0.app != "Activity Monitor" }))
     try writeJSON(out, to: results.appendingPathComponent("summary.json"))
 }
 
@@ -56,7 +61,34 @@ struct Seeded: RandomNumberGenerator {
     }
 }
 
+struct Verdicts: Codable {
+    var checked: Int
+    var verdicts: [String: Int]
+    /// The causes of the wrong findings, found by words in the notes of the checker.
+    var wrong_by_cause: [String: Int]
+    /// True for the picture, but caused by the time between the tree read and the picture.
+    var right_but_caused_by_delay: Int
+}
+
+/// Counts the verdicts in handcheck.csv. It only reads that file.
+func countVerdicts(_ results: URL) throws {
+    let rows = try DataFrame(contentsOfCSVFile: results.appendingPathComponent("handcheck.csv"),
+                             types: ["verdict": .string, "note": .string]).rows
+    let checked = rows.compactMap { row in (row["verdict"] as? String).map { ($0, row["note"] as? String ?? "") } }
+    let causes = [("single character not read", "missed the single"), ("neighbours joined", "Recognition joined"),
+                  ("misread words", "is a recognition error"), ("scrolled row over another panel", "panel below the table")]
+    func cause(_ note: String) -> String { causes.first { note.contains($0.1) }?.0 ?? "other" }
+    try writeJSON(Verdicts(checked: checked.count,
+                           verdicts: Dictionary(grouping: checked, by: \.0).mapValues(\.count),
+                           wrong_by_cause: Dictionary(grouping: checked.filter { $0.0 == "wrong" }) { cause($0.1) }.mapValues(\.count),
+                           right_but_caused_by_delay: checked.filter { $0.0 == "right" && $0.1.contains("The delay of the tool causes it") }.count),
+                  to: results.appendingPathComponent("verdicts.json"))
+}
+
 func handcheck(_ results: URL) throws {
+    guard !FileManager.default.fileExists(atPath: results.appendingPathComponent("handcheck.csv").path) else {
+        throw Failure("handcheck.csv exists and may hold verdicts. It was not changed.")
+    }
     var random = Seeded(state: 20261228)
     var groups: [String: [(Report, Finding)]] = [:]
     for report in try reports(results) {

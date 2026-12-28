@@ -5,7 +5,8 @@ let usage = """
 axdiff read --pid <pid> --out <report.json> [--image <picture.png> --frame x,y,width,height]
 axdiff apps <results-dir>       (GitHub Actions runner only)
 axdiff summary <results-dir>
-axdiff handcheck <results-dir>
+axdiff handcheck <results-dir>   (never overwrites an existing handcheck.csv)
+axdiff verdicts <results-dir>
 """
 
 func option(_ name: String) -> String? {
@@ -31,6 +32,7 @@ func run() throws {
     case "apps": try runApps(URL(fileURLWithPath: a[2]))
     case "summary": try summary(URL(fileURLWithPath: a[2]))
     case "handcheck": try handcheck(URL(fileURLWithPath: a[2]))
+    case "verdicts": try countVerdicts(URL(fileURLWithPath: a[2]))
     default: throw Failure(usage)
     }
 }
