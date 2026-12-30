@@ -1,21 +1,16 @@
 # agent-text-vs-screen
 
-**Compares what a Mac app tells an AI agent with what is really on the screen.**
+**Checker for the accessibility trees that computer-use agents read (Swift)**
 
-Agents often do not look at the screen.
-They read a text version of the window, which apps provide for people who cannot see it.
-If that text is wrong, the agent works with wrong information.
-This tool reads the text version, reads a picture of the same window, and lists the differences.
+Computer-use agents often do not look at the screen.
+They read the accessibility tree, a text version of the window that apps provide for screen readers.
+If the tree is wrong, the agent acts on wrong information.
+This tool reads the tree of a Mac app, reads the same window with OCR (text recognition in a picture), and lists the differences.
+Swift is Apple's language, and macOS already includes everything that the tool needs.
 
-**Result:** version 1 failed, because 21 of 100 differences that it reported were wrong.
-Version 2 made no mistake in ten new apps, but it found only 13 differences there.
-That is too few to trust it.
-
-**Why Swift:** Swift is Apple's own language.
-macOS already has everything that this tool needs: reading a window, taking a picture of it, and reading the text in the picture.
-
-**Limit:** Claude Opus checked the findings by looking at the pictures.
-No person did.
+I ran it on Apple's own apps, and Claude Opus checked the reported differences against the pictures.
+In version 1, 21 of 100 were false positives.
+Version 2 had none in ten new apps, but it reported only 13 differences there, which is too few to trust it.
 
 <details>
 <summary>How to run it, all numbers, and how it was tested</summary>
